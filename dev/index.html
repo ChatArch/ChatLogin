@@ -954,7 +954,7 @@
 <a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">return</span> <span class="n">principal</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()</span>
 </code></pre></div>
 <p>完整可运行示例见仓库 <code>examples/demo_fastapi.py</code>，仅使用临时合成账号。</p>
-<p>需要应用自管账户时，新消费者显式依赖 <code>ChatLogin&gt;=0.2.0,&lt;0.3.0</code>，由操作员先以环境变量名执行 <code>chatlogin users bootstrap</code>，再挂载 <code>create_managed_auth(instance=..., origin=...)</code>。它不会迁移旧用户库，也不替代宿主 <code>require_owner</code> 业务授权；见<a href="managed-users/">托管用户</a>。</p>
+<p>需要应用自管账户时，新消费者显式依赖 <code>ChatLogin&gt;=0.2.0,&lt;0.4.0</code>，由操作员先以环境变量名执行 <code>chatlogin users bootstrap</code>，再挂载 <code>create_managed_auth(instance=..., origin=...)</code>。它不会迁移旧用户库，也不替代宿主 <code>require_owner</code> 业务授权；见<a href="managed-users/">托管用户</a>。</p>
 <h2 id="_3">前端三种接入<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
