@@ -1,0 +1,6 @@
+{% extends "chatlogin/styles/_page.html" %}
+{% import "chatlogin/styles/_form.html" as ui with context %}
+{% block page %}
+<p class="initial" aria-hidden="true">{{ title[:1] }}</p>
+<section>{{ ui.logo() }}<h1>{{ title }}<i></i></h1><p class="lead">{{ subtitle }}</p>{{ ui.login_form(button='继续') }}</section>
+{% endblock %}

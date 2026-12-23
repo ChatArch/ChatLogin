@@ -95,19 +95,13 @@
     const frame = playground.querySelector("iframe");
     const config = playground.querySelector("[data-config]");
     const openPreview = playground.querySelector("[data-open-preview]");
-    const values = () => ({palette:playground.querySelector('[name="palette"]').value, layout:playground.querySelector('[name="layout"]').value, appearance:playground.querySelector('[name="appearance"]').value, scene:playground.querySelector('[name="scene"]').value, guest:playground.querySelector('[name="guest"]').checked});
-    const snippet = (v) => `LoginUI(\n    palette="${v.palette}",\n    layout="${v.layout}",\n    appearance="${v.appearance}",\n    scene="${v.scene}",${v.guest?'\n    guest_url="/guest",':''}\n)`;
-    const previewURL = (v) => `/playground/preview?palette=${v.palette}&layout=${v.layout}&appearance=${v.appearance}&scene=${v.scene}&guest=${v.guest?1:0}`;
+    const values = () => ({style:playground.querySelector('[name="style"]').value, palette:playground.querySelector('[name="palette"]').value, layout:playground.querySelector('[name="layout"]').value, appearance:playground.querySelector('[name="appearance"]').value, guest:playground.querySelector('[name="guest"]').checked});
+    const snippet = (v) => v.style!=="classic" ? `LoginUI(\n    style="${v.style}",\n    appearance="${v.appearance}",${v.guest?'\n    guest_url="/guest",':''}\n)` : `LoginUI(\n    palette="${v.palette}",\n    layout="${v.layout}",\n    appearance="${v.appearance}",${v.guest?'\n    guest_url="/guest",':''}\n)`;
+    const previewURL = (v) => `/playground/preview?style=${v.style}&palette=${v.palette}&layout=${v.layout}&appearance=${v.appearance}&guest=${v.guest?1:0}`;
     const paint = (v) => {
       const root = frame.contentDocument?.querySelector(".chatlogin");
-      if (!root) return false;
-      root.dataset.palette=v.palette; root.dataset.layout=v.layout; root.dataset.appearance=v.appearance; root.dataset.scene=v.scene;
-      const scene = root.querySelector(".chatlogin__scene"), wanted = v.scene !== "plain" || v.layout === "cover";
-      if (wanted && !scene) {
-        const layer=frame.contentDocument.createElement("div"); layer.className="chatlogin__scene"; layer.setAttribute("aria-hidden","true");
-        for (let n=0; n<12; n++) layer.append(frame.contentDocument.createElement("i"));
-        root.prepend(layer);
-      } else if (!wanted && scene) { scene.remove(); }
+      if (v.style!=="classic" || !root || root.dataset.style) return false;
+      root.dataset.palette=v.palette; root.dataset.layout=v.layout; root.dataset.appearance=v.appearance;
       let guest = root.querySelector(".chatlogin__guest");
       if (v.guest && !guest) {
         guest=frame.contentDocument.createElement("a"); guest.className="chatlogin__guest"; guest.href="/guest?mode=password"; guest.textContent="以访客身份继续";
@@ -116,7 +110,7 @@
       return true;
     };
     const update = () => {
-      const v=values(); config.textContent=snippet(v); openPreview.href=previewURL(v);
+      const v=values(); playground.querySelectorAll("[data-classic]").forEach(field=>{field.hidden=v.style!=="classic";}); config.textContent=snippet(v); openPreview.href=previewURL(v);
       if (!paint(v)) frame.src=previewURL(v);
     };
     frame.addEventListener("load",()=>paint(values()));

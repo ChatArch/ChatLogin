@@ -1,0 +1,14 @@
+{% extends "chatlogin/styles/_page.html" %}
+{% import "chatlogin/styles/_form.html" as ui with context %}
+{% block page %}
+<svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="1200" cy="180" r="250" fill="#ff4b2b"/><path fill="#1f3bff" d="M0 900V560a340 340 0 0 1 340 340z"/>
+  <path fill="#ff9ed2" d="M560 440h200v200H560z"/><path fill="#1f3bff" d="M760 440a200 200 0 0 1-200 200V440z"/>
+  <g fill="#111">{% for r in range(4) %}{% for c in range(8) %}{% if (r+c)%2==0 %}<path d="M{{ 1120+c*40 }} {{ 740+r*40 }}h40v40h-40z"/>{% endif %}{% endfor %}{% endfor %}</g>
+  <path fill="#00a86b" d="M420 900l130-225 130 225z"/>
+</svg>
+<div class="ticker" aria-hidden="true"><p>{% for n in range(12) %}<span>{{ subtitle }}</span><b>✳</b>{% endfor %}</p></div>
+<header>{{ ui.logo() }}<h1 class="{{ 'xs' if title|length > 14 else 's' if title|length > 8 else 'm' if title|length > 5 else 'l' }}">{{ title }}</h1><p class="lead">{{ subtitle }}</p></header>
+<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path fill="#111" d="M100 2l17 19 24-10 9 24 25-1-2 26 24 9-11 24 14 21-20 16 4 26-25 5-6 25-25-6-16 20-22-13-24 10-11-23-26-2 2-26-23-12 12-22L2 91l19-17-5-25 25-6 5-26 26 6z"/><g fill="#ffd60a" font-family="system-ui, PingFang SC, sans-serif" font-weight="900" text-anchor="middle"><text x="100" y="98" font-size="44">快进</text><text x="100" y="142" font-size="44">来玩</text></g></svg>
+<section class="box">{{ ui.login_form(user='账号 / ID', password='密码 / KEY', button='进 →') }}</section>
+{% endblock %}

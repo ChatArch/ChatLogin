@@ -87,7 +87,7 @@ python app.py
 | 你希望保留什么 | 修改方式 | 宿主负责什么 |
 | --- | --- | --- |
 | 直接使用默认 UI | `ui=LoginUI(palette="forest", layout="split")` | 账户来源、业务路由 |
-| 整页登录画面 | `ui=LoginUI(title="我的应用", palette="sky", layout="cover", scene="tiles", highlights=["一句介绍"])` | 文案、可选的同源 `logo_url` |
+| 换一套整页设计 | `ui=LoginUI(style="town")`，可选风格见[接口树](interface-tree.md) | 账户来源、业务路由 |
 | 自有模板与品牌 | `LoginUI(template_dirs=("templates",), template_name="host/login.html")` | 模板安全、静态资源 |
 | 原有 HTML/JS | `ui=None` | 表单、错误反馈、登录后的跳转 |
 | 标准库 HTTP 宿主 | `LoginUI.render(context)` | Cookie、Origin、CSRF 与 HTTP 路由 |

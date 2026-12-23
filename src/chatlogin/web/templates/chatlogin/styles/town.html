@@ -1,0 +1,57 @@
+{% extends "chatlogin/styles/_page.html" %}
+{% import "chatlogin/styles/_form.html" as ui with context %}
+{% macro house(x, base, w, h, front, side, top, d=40) %}
+<path fill="{{ front }}" d="M{{ x }} {{ base }}v-{{ h }}h{{ w }}v{{ h }}z"/><path fill="{{ side }}" d="M{{ x+w }} {{ base }}v-{{ h }}l{{ d }}-{{ d//2 }}v{{ h }}z"/><path fill="{{ top }}" d="M{{ x }} {{ base-h }}l{{ d }}-{{ d//2 }}h{{ w }}l-{{ d }} {{ d//2 }}z"/>
+{% endmacro %}
+{% macro windows(x, y, cols, rows, w, h, gx, gy, a, b) %}{% for r in range(rows) %}{% for c in range(cols) %}<rect class="{{ 'lit' if (r*3+c*5)%4==0 }}" x="{{ x+c*(w+gx) }}" y="{{ y+r*(h+gy) }}" width="{{ w }}" height="{{ h }}" rx="3" fill="{{ b if (r*3+c*5)%4==0 else a }}"/>{% endfor %}{% endfor %}{% endmacro %}
+{% macro tree(x, y, s, c, c2) %}<g transform="translate({{ x }} {{ y }}) scale({{ s }})"><path stroke="#8a5a3c" stroke-width="8" stroke-linecap="round" d="M0 0v-46"/><circle cx="0" cy="-74" r="36" fill="{{ c }}"/><path d="M0-110a36 36 0 0 1 0 72 46 46 0 0 0 0-72z" fill="{{ c2 }}"/></g>{% endmacro %}
+{% macro person(x, y, s, shirt, pants, hair, skin='#ffcfae', arm='M-12-44l-10 22M12-44l10 22') %}<g transform="translate({{ x }} {{ y }}) scale({{ s }})"><path stroke="{{ pants }}" stroke-width="9" stroke-linecap="round" d="M-5-20V-3M6-20V-3"/><path stroke="#23314f" stroke-width="7" stroke-linecap="round" d="M-6 0h-4M6 0h4"/><path stroke="{{ shirt }}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="{{ arm }}"/><path fill="{{ shirt }}" d="M-13-46q13-9 26 0l3 28h-32z"/><circle cy="-62" r="12" fill="{{ skin }}"/><path fill="{{ hair }}" d="M-13-60q-2-18 13-18t13 18q-6-7-13-7t-13 7z"/></g>{% endmacro %}
+{% block page %}
+<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop class="sky-a"/><stop offset="1" class="sky-b"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <circle class="sun" cx="1130" cy="120" r="52"/>
+  <g class="stars" fill="#fff"><circle cx="220" cy="80" r="3"/><circle cx="520" cy="130" r="2"/><circle cx="700" cy="50" r="3"/><circle cx="940" cy="90" r="2"/><circle cx="1330" cy="70" r="3"/><circle cx="1500" cy="150" r="2"/></g>
+  <g class="cloud c1" fill="#fff"><path d="M150 190h190a34 34 0 0 0-6-67 52 52 0 0 0-98-14 40 40 0 0 0-62 25 28 28 0 0 0-24 56z"/></g>
+  <g class="cloud c2" fill="#fff"><path d="M980 250h150a27 27 0 0 0-5-53 42 42 0 0 0-78-11 32 32 0 0 0-50 20 22 22 0 0 0-17 44z"/></g>
+  <g class="city">
+    <path fill="#b5e2d8" d="M0 640q200-120 420-50t420-20 420 10 340 0v320H0z"/>
+    <path fill="#8fd2c6" d="M0 720q260-90 520-30t560-10 520 0v220H0z"/>
+    <g fill="#9ccfe6"><path d="M560 740V560h70v180zM650 740V500h54v240zM720 740V600h90v140zM830 740V530h64v210zM910 740V580h80v160zM1000 740V520h50v220z"/></g>
+    <g fill="#c5e6f2"><path d="M575 580h14v18h-14zM605 580h14v18h-14zM575 616h14v18h-14zM605 616h14v18h-14zM664 524h12v16h-12zM664 560h12v16h-12zM842 552h14v18h-14zM868 552h14v18h-14zM842 590h14v18h-14zM926 604h16v18h-16zM958 604h16v18h-16zM1016 546h18v18h-18zM1016 584h18v18h-18z"/></g>
+
+    {{ house(-40, 860, 150, 640, '#2f7fd8', '#1d5cab', '#5fa4ee', 50) }}{{ windows(-10, 270, 3, 9, 26, 34, 16, 22, '#8fc4f6', '#ffe08a') }}
+    {{ house(300, 860, 130, 520, '#5cc3dd', '#3a9fbd', '#94dcec', 44) }}{{ windows(322, 380, 3, 6, 20, 26, 14, 20, '#d9f4fa', '#ffe08a') }}
+    <path fill="#1d5cab" d="M356 340v-70h8v70z"/><path class="flag" fill="#ff7a66" d="M364 272l52 16-52 16z"/>
+    {{ house(130, 860, 160, 380, '#ffb38a', '#e88b62', '#ffd2b5', 46) }}
+    <g><ellipse cx="172" cy="560" rx="24" ry="28" fill="#fff"/><ellipse cx="246" cy="560" rx="24" ry="28" fill="#fff"/><g class="look" fill="#23314f"><circle cx="176" cy="566" r="11"/><circle cx="250" cy="566" r="11"/></g><path fill="#c8463f" d="M160 622h100q-6 66-50 66t-50-66z"/><path fill="#fff" d="M168 622h84v14h-84z"/><path fill="#ff9d93" d="M184 676q26-26 52 0-26 20-52 0z"/><path stroke="#b9603c" stroke-width="7" stroke-linecap="round" d="M150 522l36-10M268 522l-36-10"/></g>
+    <path fill="#8a4b32" d="M184 860v-92q26-34 52 0v92z"/><circle cx="226" cy="816" r="4" fill="#ffd35c"/>
+    {{ house(430, 860, 150, 250, '#fff1d2', '#e9cf9c', '#fff9ea', 40) }}{{ windows(452, 640, 3, 2, 26, 30, 14, 18, '#7fd0ea', '#ffb38a') }}
+    <path fill="#ff7a66" d="M420 760h170v18a14 14 0 0 1-28 0 14 14 0 0 1-28 0 14 14 0 0 1-29 0 14 14 0 0 1-28 0 14 14 0 0 1-28 0 14 14 0 0 1-29 0z"/><path fill="#fff" d="M448 760h29v18a14 14 0 0 1-29 0zM505 760h28v18a14 14 0 0 1-28 0zM562 760h28v18a14 14 0 0 1-28 0z"/><path fill="#7a4b38" d="M446 860v-62h50v62z"/><path fill="#aee4f2" d="M508 850v-48h60v48z"/><path fill="#e88b62" d="M508 850h60v10h-60z"/>
+
+    {{ house(1450, 860, 170, 610, '#ff8f74', '#db6a52', '#ffb7a3', 50) }}{{ windows(1476, 300, 3, 8, 28, 34, 18, 24, '#ffd4c5', '#ffe08a') }}
+    {{ house(1060, 860, 130, 330, '#ffd35c', '#e2ad2f', '#ffe697', 40) }}{{ windows(1082, 580, 3, 3, 22, 28, 12, 20, '#fff5d1', '#ff9d80') }}
+    <path fill="#23314f" d="M1100 860v-74h50v74z"/>
+    {{ house(1200, 860, 150, 480, '#3f94e9', '#256fbd', '#7bbaf5', 46) }}
+    <circle cx="1275" cy="450" r="42" fill="#fff"/><circle cx="1275" cy="450" r="42" fill="none" stroke="#1d3b72" stroke-width="7"/><path class="hand" stroke="#1d3b72" stroke-width="6" stroke-linecap="round" d="M1275 450v-26"/><path stroke="#ff7a66" stroke-width="5" stroke-linecap="round" d="M1275 450l18 12"/>
+    {{ windows(1222, 520, 3, 5, 26, 32, 14, 22, '#a6d3fa', '#ffe08a') }}
+    {{ house(1360, 860, 110, 300, '#8fd9b6', '#5fb890', '#c0edd6', 36) }}{{ windows(1380, 590, 2, 4, 26, 30, 18, 22, '#e2f8ed', '#ffe08a') }}
+    <path stroke="#1d3b72" stroke-width="3" fill="none" d="M430 610q-60 60-140-130M1060 530q-0 0 0 0M1190 560q90 40 170 0"/><path fill="#ffd35c" d="M396 632l20-10 2 26zM1230 574l20 4-14 20zM1300 578l20-4-6 22z"/><path fill="#ff7a66" d="M348 604l22-2-8 24zM1264 580h20l-10 20z"/>
+
+    <path fill="#54708f" d="M0 856h1600v44H0z"/><path stroke="#fff" stroke-width="5" stroke-dasharray="46 34" d="M0 880h1600"/><path fill="#f3dcb5" d="M0 846h1600v14H0z"/>
+    {{ tree(600, 850, 1, '#4fbf8b', '#37a274') }}{{ tree(1040, 850, 0.8, '#69cf9d', '#46b081') }}{{ tree(290, 850, 0.75, '#4fbf8b', '#37a274') }}{{ tree(1410, 850, 0.85, '#4fbf8b', '#37a274') }}
+    {{ person(650, 856, 1.1, '#ff7a66', '#1d3b72', '#3a2a26', arm='M-12-44l-10 22M12-44l22-22') }}
+    <g class="float"><path stroke="#23314f" stroke-width="2" d="M688 782q8-40 0-66"/><ellipse cx="688" cy="690" rx="22" ry="27" fill="#ffd35c"/><path fill="#ffd35c" d="M683 718h10l-5-7z"/></g>
+    <g class="walk">{{ person(780, 856, 1, '#fff', '#2f7fd8', '#8a4b32', '#f0b48e') }}<g transform="translate(826 856)" fill="#f2a65a"><path d="M-18-22h30l8-14 8 4-4 18v14h-6v-12h-24v12h-6z"/><path d="M-18-22q-14-6-10-18l5 2q0 9 9 12z"/><circle cx="21" cy="-31" r="2" fill="#23314f"/></g></g>
+    {{ person(930, 856, 1.05, '#ffd35c', '#7a4b38', '#23314f', '#c98a62', 'M-12-44l-20-14M12-44l10 22') }}
+    <g transform="translate(990 856)" fill="none" stroke="#1d3b72" stroke-width="5"><circle cx="-26" cy="-18" r="17"/><circle cx="34" cy="-18" r="17"/><path stroke="#ff7a66" stroke-linejoin="round" d="M-26-18l16-28h30l14 28M-10-46L6-18l14-28M-14-56h12M20-46l-4-14h12"/></g>
+    <g transform="translate(486 610)"><path fill="#23314f" d="M-26 0q-4-34 16-36l2-16 9 8h8l9-8 2 20q8 22 4 32z"/><g fill="#ffe08a"><circle cx="0" cy="-32" r="3"/><circle cx="13" cy="-32" r="3"/></g><path class="tail" stroke="#23314f" stroke-width="7" stroke-linecap="round" fill="none" d="M-24-4q-24 0-22-24"/></g>
+    <g transform="translate(1130 532)"><path stroke="#2f7fd8" stroke-width="10" stroke-linecap="round" fill="none" d="M-6-8q22-6 24 26M4-6q22-4 24 24"/><path fill="#fff" d="M-20-40q14-10 28 0l2 36h-32z"/><circle cx="-6" cy="-56" r="12" fill="#ffcfae"/><path fill="#c8463f" d="M-19-54q-2-18 13-18t13 18q-6-7-13-7t-13 7z"/><path fill="#ff7a66" d="M4-34l24-8v22l-24 8z"/><path fill="#ffb7a3" d="M4-34l-14-4v22l14 4z"/></g>
+  </g>
+  <g class="balloon"><path fill="#ff7a66" d="M470 120a74 74 0 0 1 148 0q0 50-52 92h-44q-52-42-52-92z"/><path fill="#fff1d2" d="M518 60q-24 70 14 152h24q38-82 14-152a74 74 0 0 0-52 0z"/><path fill="#ff7a66" d="M536 48q-14 80 2 164h12q16-84 2-164z"/><path stroke="#7a4b38" stroke-width="3" d="M526 212l6 30M562 212l-6 30"/><path fill="#b9784d" d="M528 242h32v22a6 6 0 0 1-6 6h-20a6 6 0 0 1-6-6z"/></g>
+</svg>
+<div class="stage">
+  <header>{{ ui.logo() }}<h1>{{ title }}</h1><p>{{ subtitle }}</p></header>
+  <section class="card">{{ ui.login_form(button='进城', user_hint='你的账号', password_hint='你的密码') }}</section>
+</div>
+{% endblock %}

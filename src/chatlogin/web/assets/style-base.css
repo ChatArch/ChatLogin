@@ -1,0 +1,19 @@
+/* Reset shared by the designed login pages. Looks live in style-<name>.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+html:has([data-appearance="dark"]) { color-scheme: dark; }
+html:has([data-appearance="system"]) { color-scheme: light dark; }
+body { margin: 0; }
+h1, p, ul { margin: 0; padding: 0; }
+.page { position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; overflow: hidden; overflow-wrap: anywhere; font-family: system-ui, -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif; }
+.form { display: grid; }
+.form label { display: grid; min-width: 0; }
+.form input { width: 100%; min-width: 0; font: inherit; color: inherit; }
+.form button { font: inherit; cursor: pointer; }
+.form button:disabled { opacity: .65; cursor: wait; }
+.logo { display: block; width: auto; height: 2.75rem; max-width: 100%; }
+.status { min-height: 1.5em; line-height: 1.5; }
+.guest { text-underline-offset: .25em; }
+.art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

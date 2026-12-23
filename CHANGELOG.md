@@ -2,9 +2,8 @@
 
 ## 未发布
 
-- `LoginUI` 新增整页布局 `layout="cover"`、背景画面 `scene`（`aurora`、`waves`、`orbit`、`grid`、`tiles`）、配色 `sky` 与 `rose`，以及 `eyebrow`、`highlights`、`logo_url`。画面只用 CSS 绘制，不加载图片，也不写内联样式；系统设为减少动态效果时停止动画。
-- 默认值不变：不设置新选项的站点外观与 0.2.2 相同。
-- npm 的 `LoginForm` 同步支持 `scene`、`highlights`、`logoUrl` 和新的布局、配色；演示站的模板页可以直接切换。
+- `LoginUI(style=...)` 新增八套整页登录设计：`town`、`feed`、`mascot`、`poster`、`night`、`notebook`、`minimal`、`terminal`；默认仍是 `classic`，页面不变。新增 `highlights` 与同源 `logo_url`。
+- 演示站 `/templates` 可切换全部风格。
 
 ## 0.2.2 — 2026-11-17
 

@@ -18,7 +18,7 @@ from .credentials import AsyncCredentialBackend, CredentialBackend, valid_creden
 from .identity import AccessDenied, Principal, Role, require_role
 from .security import LoginRateLimiter, require_csrf, safe_next
 from .sessions import SessionManager, StoreFull
-from .ui import LoginUI
+from .ui import STYLES, LoginUI
 
 _COOKIE_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$")
 _ALLOWED_ASSETS = {
@@ -27,6 +27,7 @@ _ALLOWED_ASSETS = {
     # Generated from packages/chatlogin/src; Python wheels need no Node runtime.
     "client.js": "application/javascript; charset=utf-8", "ui.js": "application/javascript; charset=utf-8",
 }
+_ALLOWED_ASSETS.update({f"style-{name}.css": "text/css; charset=utf-8" for name in ("base", *STYLES[1:])})
 
 
 @dataclass(frozen=True)

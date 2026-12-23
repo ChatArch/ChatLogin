@@ -1,0 +1,19 @@
+{# Shared document shell. Every style owns its structure, art and wording. #}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ assets_path }}/style-base.css">
+  <link rel="stylesheet" href="{{ assets_path }}/style-{{ style }}.css">
+  {% if stylesheet_url %}<link rel="stylesheet" href="{{ stylesheet_url }}">{% endif %}
+  <script type="module" src="{{ assets_path }}/login.js"></script>
+  {% if script_url %}<script defer src="{{ script_url }}"></script>{% endif %}
+</head>
+<body>
+  <main class="chatlogin page" data-style="{{ style }}" data-appearance="{{ appearance }}" data-login-url="{{ login_url }}" data-session-url="{{ session_url }}" data-next="{{ next }}">
+    {% block page %}{% endblock %}
+  </main>
+</body>
+</html>

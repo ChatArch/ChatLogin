@@ -143,8 +143,8 @@ chatlogin.ui
 └── LoginUI(
       title,
       subtitle,
-      palette="indigo" | "forest" | "amber" | "sky" | "rose",
-      layout="card" | "split" | "cover",
+      palette="indigo" | "forest" | "amber",
+      layout="card" | "split",
       appearance="system" | "light" | "dark",
       guest_url=None,
       guest_label="以访客身份继续",
@@ -153,12 +153,27 @@ chatlogin.ui
       stylesheet_url=None,
       renderer=None,
       script_url=None,
-      scene="plain" | "aurora" | "waves" | "orbit" | "grid" | "tiles",
-      eyebrow="欢迎回来",
+      style="classic",
       highlights=(),
       logo_url=None,
     )
 ```
+
+`style` 选择整页设计，每套都有自己的构图、插画、表单样式和文案：
+
+| `style` | 页面 |
+| --- | --- |
+| `classic` | 默认的卡片/分栏页，配合 `palette` 与 `layout` |
+| `town` | 插画小镇，表单在街道上方 |
+| `feed` | 缓慢滚动的图文卡片墙，`highlights` 可换成站点自己的标题 |
+| `mascot` | 小熊和小猫看着输入框，填密码时捂眼睛 |
+| `poster` | 站名占满版面的撞色海报 |
+| `night` | 月夜营地，表单在右侧 |
+| `notebook` | 摊开的手账，`highlights` 是左页的清单 |
+| `minimal` | 大字、留白和一个圆点 |
+| `terminal` | 终端窗口 |
+
+`appearance` 对 `town`、`feed`、`mascot`、`minimal` 有效，其余几套只有一种明暗。`palette`和 `layout` 不影响这些页面。`logo_url` 是同源图片。插画都是页面内的 SVG，动画会遵循系统的“减少动态效果”。指定了自有 `template_name` 或 `renderer` 时以宿主的为准。自定义 HTTP 宿主还须在 `assets_path` 下提供 `style-base.css` 和 `style-<name>.css`；React `LoginForm` 目前只有经典样式。
 
 宿主模板放在 `template_dirs` 中并优先于包内模板。可以 `{% extends "chatlogin/login.html" %}` 覆盖单个 block，也可以提供整页模板，或传入直接返回 HTML 的 renderer。
 

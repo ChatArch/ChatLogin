@@ -1,10 +1,11 @@
 """UI contracts; opt in to the bounded offline browser suite via env."""
 import os
+import re
 from pathlib import Path
 
 import pytest
 
-from chatlogin.ui import LoginUI
+from chatlogin.ui import STYLES, LoginUI
 
 CONTEXT = {"assets_path": "/auth/assets", "login_url": "/auth/login",
            "session_url": "/auth/session", "next": "/private"}
@@ -56,8 +57,8 @@ def test_defaults_and_guest_contract():
 
 @pytest.mark.parametrize("appearance", ["system", "light", "dark"])
 def test_appearance_is_orthogonal(appearance):
-    for palette in ("indigo", "forest", "amber", "sky", "rose"):
-        for layout in ("card", "split", "cover"):
+    for palette in ("indigo", "forest", "amber"):
+        for layout in ("card", "split"):
             html = LoginUI(appearance=appearance, palette=palette, layout=layout).render(CONTEXT)
             assert f'data-appearance="{appearance}"' in html
             assert f'data-palette="{palette}"' in html
@@ -66,23 +67,37 @@ def test_appearance_is_orthogonal(appearance):
         LoginUI(appearance="invalid")
 
 
-def test_scenes_brand_content_and_unchanged_default():
-    html = LoginUI().render(CONTEXT)
-    assert "chatlogin__scene" not in html and "chatlogin__logo" not in html and "chatlogin__highlights" not in html
-    for scene in ("aurora", "waves", "orbit", "grid", "tiles"):
-        html = LoginUI(scene=scene, palette="sky").render(CONTEXT)
-        assert f'data-scene="{scene}"' in html and html.count("<i></i>") == 12
-        assert "style=" not in html
-    html = LoginUI(layout="cover", palette="rose", eyebrow="<b>hi</b>", highlights=["a <i>", "b"], logo_url="/logo.svg").render(CONTEXT)
-    assert 'class="chatlogin__scene"' in html
-    assert "&lt;b&gt;hi&lt;/b&gt;" in html and "<li>a &lt;i&gt;</li><li>b</li>" in html
-    assert 'src="/logo.svg" alt=""' in html
-    for bad in ({"scene": "missing"}, {"logo_url": "https://evil.test/x.png"}):
-        with pytest.raises(ValueError):
-            LoginUI(**bad)
-    for bad in ("text", [1]):
-        with pytest.raises(TypeError):
-            LoginUI(highlights=bad)
+@pytest.mark.parametrize("style", STYLES[1:])
+def test_designed_pages_keep_the_login_contract(style):
+    html = LoginUI(style=style, title="<b>站名</b>", highlights=["<i>一句话</i>"], logo_url="/logo.svg",
+                   guest_url="/guest", guest_label="访客").render(CONTEXT)
+    assert f'data-style="{style}"' in html and f"/style-{style}.css" in html
+    assert 'data-session-url="/auth/session"' in html and 'src="/logo.svg"' in html
+    for name in ("username", "password", "next"):
+        assert html.count(f'name="{name}"') == 1
+    assert html.count('class="status chatlogin__status"') == 1 and 'href="/guest"' in html
+    assert "&lt;b&gt;站名" in html and "<b>站名" not in html and "<i>一句话" not in html
+    # The served page forbids inline styles, inline scripts and foreign origins.
+    assert not re.search(r"\sstyle=|<style|\son[a-z]+=|https?://", html)
+
+
+def test_designed_page_assets_are_served():
+    from chatlogin.fastapi import _ALLOWED_ASSETS
+    assets = Path(__file__).parents[2] / "src/chatlogin/web/assets"
+    for name in ("base", *STYLES[1:]):
+        assert f"style-{name}.css" in _ALLOWED_ASSETS and (assets / f"style-{name}.css").is_file()
+
+
+def test_style_choice_and_host_template_precedence(tmp_path):
+    assert LoginUI().render(CONTEXT) == LoginUI(style="classic").render(CONTEXT)
+    (tmp_path / "host.html").write_text("host page", encoding="utf-8")
+    assert LoginUI(style="town", template_dirs=(tmp_path,), template_name="host.html").render(CONTEXT) == "host page"
+    with pytest.raises(ValueError):
+        LoginUI(style="unknown")
+    with pytest.raises(TypeError):
+        LoginUI(highlights="one string")
+    with pytest.raises(ValueError):
+        LoginUI(logo_url="https://example.com/logo.svg")
 
 
 @pytest.fixture(scope="module")

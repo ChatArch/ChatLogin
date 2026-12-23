@@ -53,7 +53,7 @@ export function AccountArea() {
 }
 ```
 
-`LoginForm` 支持 title/subtitle/eyebrow、五种 palette、card/split/cover 布局、六种 scene、highlights、logoUrl、light/dark/system、zh-CN/en，以及可信宿主的本地 guestUrl。无 `onSuccess` 时跳转到经验证的同源 `next`；提供回调则由宿主处理导航。密码不进入 React state，回调只返回 user/next，不含密码或 CSRF。
+`LoginForm` 支持 title/subtitle/eyebrow、三种 palette、card/split、light/dark/system、zh-CN/en，以及可信宿主的本地 guestUrl。无 `onSuccess` 时跳转到经验证的同源 `next`；提供回调则由宿主处理导航。密码不进入 React state，回调只返回 user/next，不含密码或 CSRF。
 
 `AccountMenu` 支持 gear/links、zh-CN/en、refreshKey、onLogout/onError。状态存储只含公开身份，不保留 CSRF。固定账号显示身份与真实退出，不捏造用户管理链接；托管用户仅在能力、真实页面和角色匹配时显示资料/管理链接；headless 的 `pages={}` 不产生链接。菜单提示不是权限检查，服务端仍须检查业务数据归属。跨标签页变化由宿主触发 refreshKey；不做跨站身份同步。
 

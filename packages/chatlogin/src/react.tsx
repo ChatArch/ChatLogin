@@ -14,11 +14,6 @@ export interface LoginFormProps {
   palette?: typeof uiTokens.palettes[number];
   layout?: typeof uiTokens.layouts[number];
   appearance?: typeof uiTokens.appearances[number];
-  scene?: typeof uiTokens.scenes[number];
-  /** Short selling points shown under the subtitle. */
-  highlights?: readonly string[];
-  /** Decorative image; the host serves it. */
-  logoUrl?: string;
   className?: string;
   next?: string;
   guestUrl?: string;
@@ -64,15 +59,11 @@ export function LoginForm(props: LoginFormProps): ReactNode {
 
   const guestUrl = props.guestUrl === undefined ? undefined : safeNext(props.guestUrl);
   if (props.guestUrl !== undefined && guestUrl !== props.guestUrl) throw new TypeError('guestUrl must be a safe local path');
-  const logoUrl = props.logoUrl === undefined ? undefined : safeNext(props.logoUrl);
-  if (logoUrl !== props.logoUrl) throw new TypeError('logoUrl must be a safe local path');
   return <section className={['chatlogin', props.className].filter(Boolean).join(' ')}
-    data-palette={props.palette ?? 'indigo'} data-layout={props.layout ?? 'card'} data-appearance={props.appearance ?? 'system'} data-scene={props.scene ?? 'plain'}>
-    {((props.scene ?? 'plain') !== 'plain' || props.layout === 'cover') && <div className="chatlogin__scene" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <i key={index} />)}</div>}
+    data-palette={props.palette ?? 'indigo'} data-layout={props.layout ?? 'card'} data-appearance={props.appearance ?? 'system'}>
     <section className="chatlogin__panel">
-      <div className="chatlogin__branding">{logoUrl !== undefined && <img className="chatlogin__logo" src={logoUrl} alt="" />}<p className="chatlogin__eyebrow">{props.eyebrow ?? text.eyebrow}</p>
-        <h1>{props.title ?? text.title}</h1><p className="chatlogin__subtitle">{props.subtitle ?? text.subtitle}</p>
-        {!!props.highlights?.length && <ul className="chatlogin__highlights">{props.highlights.map((item, index) => <li key={index}>{item}</li>)}</ul>}</div>
+      <div className="chatlogin__branding"><p className="chatlogin__eyebrow">{props.eyebrow ?? text.eyebrow}</p>
+        <h1>{props.title ?? text.title}</h1><p className="chatlogin__subtitle">{props.subtitle ?? text.subtitle}</p></div>
       <div className="chatlogin__form-panel">
         <form className="chatlogin__form" method="post" action={props.client.basePath + '/login'} onSubmit={submit} aria-busy={busy || undefined}>
           <input type="hidden" name="next" value={safeNext(props.next)} />

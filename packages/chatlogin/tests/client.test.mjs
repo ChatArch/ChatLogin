@@ -35,7 +35,7 @@ test('real fixed and managed discovery/session contracts, mount prefix and UI pa
     assert.deepEqual(await run.client.session(), fixed.anonymous);
     run.done();
   }
-  for (const key of ['palettes', 'layouts', 'appearances', 'scenes']) assert.deepEqual([...uiTokens[key]].sort(), fixture.ui[key]);
+  for (const key of ['palettes', 'layouts', 'appearances']) assert.deepEqual([...uiTokens[key]].sort(), fixture.ui[key]);
 });
 
 test('fixed accounts, managed roles, and headless advertise only available navigation', () => {

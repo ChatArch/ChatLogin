@@ -8,10 +8,13 @@ from urllib.parse import urlsplit
 
 from jinja2 import ChoiceLoader, Environment, FileSystemLoader, PackageLoader, select_autoescape
 
-PALETTES = {"indigo", "forest", "amber", "sky", "rose"}
-LAYOUTS = {"card", "split", "cover"}
-SCENES = {"plain", "aurora", "waves", "orbit", "grid", "tiles"}
+PALETTES = {"indigo", "forest", "amber"}
+LAYOUTS = {"card", "split"}
 APPEARANCES = {"system", "light", "dark"}
+# "classic" is the card/split page. Every other name is a separately designed page
+# with its own template and stylesheet.
+STYLES = ("classic", "town", "feed", "mascot", "poster", "night", "notebook", "minimal", "terminal")
+_CLASSIC_TEMPLATE = "chatlogin/login.html"
 
 
 def _local_url(value: str, name: str) -> None:
@@ -39,15 +42,14 @@ class LoginUI:
     palette: str = "indigo"
     layout: str = "card"
     template_dirs: Sequence[str | Path] = field(default_factory=tuple)
-    template_name: str = "chatlogin/login.html"
+    template_name: str = _CLASSIC_TEMPLATE
     stylesheet_url: str | None = None
     renderer: Callable[[Mapping[str, object]], str] | None = None
     appearance: str = "system"
     guest_url: str | None = None
     guest_label: str = "以访客身份继续"
     script_url: str | None = None
-    scene: str = "plain"
-    eyebrow: str = "欢迎回来"
+    style: str = "classic"
     highlights: Sequence[str] = field(default_factory=tuple)
     logo_url: str | None = None
 
@@ -58,8 +60,8 @@ class LoginUI:
             raise ValueError(f"Unknown layout: {self.layout}")
         if self.appearance not in APPEARANCES:
             raise ValueError(f"Unknown appearance: {self.appearance}")
-        if self.scene not in SCENES:
-            raise ValueError(f"Unknown scene: {self.scene}")
+        if self.style not in STYLES:
+            raise ValueError(f"Unknown style: {self.style}")
         if (isinstance(self.highlights, str) or not isinstance(self.highlights, Sequence)
                 or any(not isinstance(item, str) for item in self.highlights)):
             raise TypeError("highlights must be a sequence of strings")
@@ -81,7 +83,7 @@ class LoginUI:
             value = getattr(self, name)
             if value is not None:
                 _local_url(value, name)
-        for name in ("title", "subtitle", "guest_label", "eyebrow"):
+        for name in ("title", "subtitle", "guest_label"):
             if not isinstance(getattr(self, name), str):
                 raise TypeError(f"{name} must be a string")
 
@@ -97,8 +99,7 @@ class LoginUI:
             "script_url": self.script_url,
             "guest_url": self.guest_url,
             "guest_label": self.guest_label,
-            "scene": self.scene,
-            "eyebrow": self.eyebrow,
+            "style": self.style,
             "highlights": self.highlights,
             "logo_url": self.logo_url,
         })
@@ -112,4 +113,7 @@ class LoginUI:
             loaders.append(FileSystemLoader([str(Path(path)) for path in self.template_dirs]))
         loaders.append(PackageLoader("chatlogin.web", "templates"))
         env = Environment(loader=ChoiceLoader(loaders), autoescape=select_autoescape(("html", "xml"), default=True))
-        return env.get_template(self.template_name).render(**data)
+        name = self.template_name
+        if self.style != "classic" and name == _CLASSIC_TEMPLATE:  # an explicit host template wins
+            name = f"chatlogin/styles/{self.style}.html"
+        return env.get_template(name).render(**data)

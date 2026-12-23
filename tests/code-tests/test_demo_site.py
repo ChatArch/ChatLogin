@@ -145,11 +145,14 @@ def test_template_playground_uses_login_ui_and_bounded_choices(demo_client):
     client, _, _, _ = demo_client
     page = client.get("/templates")
     assert page.status_code == 200
-    assert "5 种色系、3 种布局、6 种画面" in page.text and "LoginUI(" in page.text
+    assert "3 × 2" in page.text and "LoginUI(" in page.text
     preview = client.get("/playground/preview?palette=forest&layout=split&appearance=dark&guest=1")
     assert preview.status_code == 200
     assert 'data-palette="forest"' in preview.text
     assert 'data-layout="split"' in preview.text
     assert 'data-appearance="dark"' in preview.text
     assert "访客" in preview.text
+    town = client.get("/playground/preview?style=town")
+    assert town.status_code == 200 and 'data-style="town"' in town.text
+    assert client.get("/playground/preview?style=unknown").status_code == 400
     assert client.get("/playground/preview?palette=unknown").status_code == 400

@@ -87,7 +87,7 @@ The sample uses single-process memory sessions that disappear on restart. Produc
 | Preserve | Configuration | Host responsibility |
 | --- | --- | --- |
 | Default UI | `ui=LoginUI(palette="forest", layout="split")` | Account source and business routes |
-| Full-page scene | `ui=LoginUI(title="My app", palette="sky", layout="cover", scene="tiles", highlights=["One line"])` | Copy and an optional same-origin `logo_url` |
+| Another page design | `ui=LoginUI(style="town")`; see the [interface tree](interface-tree.en.md) for all styles | Account source and business routes |
 | Host branding/templates | `LoginUI(template_dirs=("templates",), template_name="host/login.html")` | Trusted templates and static assets |
 | Existing HTML/JS | `ui=None` | Form, error feedback and navigation |
 | Standard-library HTTP host | `LoginUI.render(context)` | Cookies, Origin, CSRF and HTTP routes |

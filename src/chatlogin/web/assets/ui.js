@@ -1,8 +1,7 @@
 import { ChatLoginHTTPError, ChatLoginNetworkError, ChatLoginProtocolError } from './client.js';
 /** Shared by the Python default page controller and optional React components. */
 export const uiTokens = {
-    palettes: ['indigo', 'forest', 'amber', 'sky', 'rose'], layouts: ['card', 'split', 'cover'], appearances: ['system', 'light', 'dark'],
-    scenes: ['plain', 'aurora', 'waves', 'orbit', 'grid', 'tiles'],
+    palettes: ['indigo', 'forest', 'amber'], layouts: ['card', 'split'], appearances: ['system', 'light', 'dark'],
 };
 export const labels = {
     'zh-CN': { eyebrow: '欢迎回来', title: 'ChatLogin', subtitle: '登录后继续。', username: '账号', password: '密码',

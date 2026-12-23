@@ -1,0 +1,12 @@
+{% macro login_form(user='账号', password='密码', button='登录', user_hint='', password_hint='') %}
+<form class="form chatlogin__form" method="post" action="{{ login_url }}">
+  <input type="hidden" name="next" value="{{ next }}">
+  <label><span>{{ user }}</span><input name="username" autocomplete="username" required maxlength="256" placeholder="{{ user_hint }}"></label>
+  <label><span>{{ password }}</span><input name="password" type="password" autocomplete="current-password" required maxlength="1024" placeholder="{{ password_hint }}"></label>
+  <button type="submit">{{ button }}</button>
+  <p class="status chatlogin__status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<noscript><p>请启用 JavaScript 后登录。</p></noscript>
+{% if guest_url %}<a class="guest chatlogin__guest" href="{{ guest_url }}">{{ guest_label }}</a>{% endif %}
+{% endmacro %}
+{% macro logo() %}{% if logo_url %}<img class="logo" src="{{ logo_url }}" alt="">{% endif %}{% endmacro %}

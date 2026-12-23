@@ -2,8 +2,7 @@ import { ChatLoginHTTPError, ChatLoginNetworkError, ChatLoginProtocolError } fro
 
 /** Shared by the Python default page controller and optional React components. */
 export const uiTokens = {
-  palettes: ['indigo', 'forest', 'amber', 'sky', 'rose'], layouts: ['card', 'split', 'cover'], appearances: ['system', 'light', 'dark'],
-  scenes: ['plain', 'aurora', 'waves', 'orbit', 'grid', 'tiles'],
+  palettes: ['indigo', 'forest', 'amber'], layouts: ['card', 'split'], appearances: ['system', 'light', 'dark'],
 } as const;
 export type Language = 'zh-CN' | 'en';
 export const labels = {
