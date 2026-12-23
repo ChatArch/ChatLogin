@@ -65,3 +65,78 @@ body.chatlogin-page { margin: 0; }
   .chatlogin__panel { padding: 1.5rem; }
   .chatlogin[data-layout="split"] .chatlogin__panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }
+
+/* More palettes, an optional decorative scene and the full-page "cover" layout.
+   Scenes are empty elements drawn with CSS only: no images, no inline styles. */
+.chatlogin { --_cl-deep: #1e1b4b; position: relative; isolation: isolate; }
+.chatlogin[data-palette="forest"] { --_cl-deep: #022c22; }
+.chatlogin[data-palette="amber"] { --_cl-deep: #451a03; }
+.chatlogin[data-palette="sky"] { --_cl-bg: #eaf6fd; --_cl-accent: #0369a1; --_cl-ring: #7dd3fc; --_cl-deep: #082f49; }
+.chatlogin[data-palette="rose"] { --_cl-bg: #fff1f3; --_cl-accent: #be123c; --_cl-ring: #fda4af; --_cl-deep: #4c0519; }
+.chatlogin[data-appearance="dark"]:is([data-palette="sky"], [data-palette="rose"]) { --_cl-bg: #101624; }
+@media (prefers-color-scheme: dark) {
+  .chatlogin[data-appearance="system"]:is([data-palette="sky"], [data-palette="rose"]) { --_cl-bg: #101624; }
+}
+.chatlogin__logo { display: block; width: auto; height: 3rem; max-width: 100%; margin-bottom: 1.25rem; }
+.chatlogin__highlights { display: grid; gap: .6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; line-height: 1.5; }
+.chatlogin__highlights li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; align-items: baseline; }
+.chatlogin__highlights li::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; opacity: .6; transform: translateY(-.1rem); }
+
+.chatlogin__scene { --_cl-ink: var(--cl-accent, var(--_cl-accent)); position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; color: var(--_cl-ink); }
+.chatlogin__scene i { position: absolute; display: none; }
+.chatlogin[data-layout="cover"] .chatlogin__scene { --_cl-ink: #ffffff; background: linear-gradient(150deg, var(--cl-accent, var(--_cl-accent)), var(--_cl-deep)); }
+
+/* Keeps the brand text readable above the shapes. */
+.chatlogin[data-layout="cover"] .chatlogin__scene::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, var(--_cl-deep) 25%, transparent); opacity: .85; }
+
+[data-scene="aurora"] > .chatlogin__scene i:nth-child(-n+4) { display: block; width: 42rem; height: 42rem; border-radius: 50%; background: radial-gradient(closest-side, currentColor, transparent); opacity: .26; animation: chatlogin-drift 26s ease-in-out infinite alternate; }
+[data-scene="aurora"] > .chatlogin__scene i:nth-child(1) { left: -14rem; top: -16rem; }
+[data-scene="aurora"] > .chatlogin__scene i:nth-child(2) { right: -12rem; top: 10%; color: var(--cl-ring, var(--_cl-ring)); opacity: .5; animation-duration: 34s; }
+[data-scene="aurora"] > .chatlogin__scene i:nth-child(3) { left: 18%; bottom: -26rem; animation-duration: 30s; }
+[data-scene="aurora"] > .chatlogin__scene i:nth-child(4) { left: 45%; top: -24rem; color: var(--cl-ring, var(--_cl-ring)); opacity: .3; }
+
+[data-scene="waves"] > .chatlogin__scene i:nth-child(-n+3) { display: block; left: 50%; top: 72%; width: 190vmax; height: 190vmax; margin-left: -95vmax; border-radius: 43%; background: currentColor; opacity: .08; animation: chatlogin-spin 60s linear infinite; }
+[data-scene="waves"] > .chatlogin__scene i:nth-child(2) { top: 77%; border-radius: 45%; animation-duration: 84s; animation-direction: reverse; }
+[data-scene="waves"] > .chatlogin__scene i:nth-child(3) { top: 82%; border-radius: 41%; animation-duration: 110s; }
+
+[data-scene="orbit"] > .chatlogin__scene i:nth-child(-n+5) { --d: 22rem; display: block; left: 78%; top: 70%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border: 1px solid currentColor; border-radius: 50%; opacity: .34; animation: chatlogin-spin 40s linear infinite; }
+[data-scene="orbit"] > .chatlogin__scene i:nth-child(2) { --d: 36rem; opacity: .28; animation-duration: 64s; animation-direction: reverse; }
+[data-scene="orbit"] > .chatlogin__scene i:nth-child(3) { --d: 52rem; opacity: .22; animation-duration: 90s; }
+[data-scene="orbit"] > .chatlogin__scene i:nth-child(4) { --d: 70rem; opacity: .16; animation-duration: 130s; animation-direction: reverse; }
+[data-scene="orbit"] > .chatlogin__scene i:nth-child(5) { --d: 7rem; border: 0; background: radial-gradient(circle at 35% 30%, currentColor, transparent 75%); opacity: .5; animation: none; }
+[data-scene="orbit"] > .chatlogin__scene i:nth-child(-n+4)::before { content: ""; position: absolute; left: 14.65%; top: 14.65%; width: 1rem; height: 1rem; margin: -.5rem 0 0 -.5rem; border-radius: 50%; background: currentColor; }
+
+[data-scene="grid"] > .chatlogin__scene::before { content: ""; position: absolute; inset: 0; opacity: .2; background: linear-gradient(currentColor 1px, transparent 1px) 0 0 / 2.5rem 2.5rem, linear-gradient(90deg, currentColor 1px, transparent 1px) 0 0 / 2.5rem 2.5rem; }
+[data-scene="grid"] > .chatlogin__scene i:nth-child(-n+5) { display: block; border: 2px solid currentColor; opacity: .38; }
+[data-scene="grid"] > .chatlogin__scene i:nth-child(1) { left: 5rem; top: 5rem; width: 7.5rem; height: 7.5rem; border-radius: 50%; }
+[data-scene="grid"] > .chatlogin__scene i:nth-child(2) { right: 7.5rem; bottom: 6rem; width: 10rem; height: 10rem; transform: rotate(45deg); }
+[data-scene="grid"] > .chatlogin__scene i:nth-child(3) { right: 7.5rem; bottom: 6rem; width: 10rem; height: 10rem; }
+[data-scene="grid"] > .chatlogin__scene i:nth-child(4) { left: 5rem; bottom: 5rem; width: 12.5rem; height: 7.5rem; border-width: 0 0 2px 2px; border-end-start-radius: 100% 100%; }
+[data-scene="grid"] > .chatlogin__scene i:nth-child(5) { right: 5rem; top: 5rem; width: 5rem; height: 5rem; background: currentColor; opacity: .16; }
+
+[data-scene="tiles"] > .chatlogin__scene { display: grid; grid-template-columns: repeat(3, 15rem); grid-auto-rows: 8.5rem; gap: 1.25rem; align-content: center; justify-content: center; }
+[data-scene="tiles"] > .chatlogin__scene i { position: relative; display: block; transform: rotate(-12deg); animation: chatlogin-float 14s ease-in-out infinite alternate; }
+[data-scene="tiles"] > .chatlogin__scene i:nth-child(3n+2) { animation-duration: 18s; animation-direction: alternate-reverse; }
+[data-scene="tiles"] > .chatlogin__scene i::before { content: ""; position: absolute; inset: 0; border-radius: 1rem; background: currentColor; opacity: .13; }
+[data-scene="tiles"] > .chatlogin__scene i:nth-child(3n+2)::before { opacity: .2; }
+[data-scene="tiles"] > .chatlogin__scene i:nth-child(4n+1)::before { opacity: .08; }
+[data-scene="tiles"] > .chatlogin__scene i::after { content: ""; position: absolute; left: 50%; top: 50%; border: solid transparent; border-width: .8rem 0 .8rem 1.3rem; border-left-color: currentColor; opacity: .4; transform: translate(-40%, -50%); }
+
+.chatlogin[data-layout="cover"]:not(.chatlogin-users) { display: block; padding: 0; background: var(--cl-card, var(--_cl-card)); }
+.chatlogin[data-layout="cover"] > .chatlogin__scene { inset-inline-end: 44%; }
+.chatlogin[data-layout="cover"]:not(.chatlogin-users) > .chatlogin__panel { display: grid; grid-template-columns: 56fr 44fr; width: 100%; min-height: 100vh; min-height: 100dvh; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.chatlogin[data-layout="cover"] .chatlogin__branding { align-self: end; max-width: 40rem; padding: clamp(2rem, 6vw, 5rem); color: #ffffff; }
+.chatlogin[data-layout="cover"]:not(.chatlogin-users) .chatlogin__branding :is(.chatlogin__eyebrow, .chatlogin__subtitle) { color: inherit; }
+.chatlogin[data-layout="cover"] .chatlogin__form-panel { align-self: center; justify-self: center; width: min(100%, 30rem); padding: clamp(1.5rem, 5vw, 4rem); }
+
+@keyframes chatlogin-drift { to { transform: translate(6rem, 4rem) scale(1.15); } }
+@keyframes chatlogin-spin { to { transform: rotate(1turn); } }
+@keyframes chatlogin-float { to { transform: rotate(-12deg) translateY(1.25rem); } }
+@media (max-width: 720px) {
+  .chatlogin[data-layout="cover"]:not(.chatlogin-users) > .chatlogin__panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(15rem, 38dvh) 1fr; }
+  .chatlogin[data-layout="cover"] > .chatlogin__scene { inset: 0 0 auto; height: max(15rem, 38dvh); }
+  .chatlogin[data-layout="cover"] .chatlogin__branding { padding: 1.5rem; }
+  .chatlogin[data-layout="cover"] .chatlogin__highlights { display: none; }
+  .chatlogin[data-layout="cover"] .chatlogin__form-panel { align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .chatlogin__scene i { animation: none !important; } }

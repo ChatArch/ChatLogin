@@ -1,5 +1,11 @@
 # 更新日志
 
+## 未发布
+
+- `LoginUI` 新增整页布局 `layout="cover"`、背景画面 `scene`（`aurora`、`waves`、`orbit`、`grid`、`tiles`）、配色 `sky` 与 `rose`，以及 `eyebrow`、`highlights`、`logo_url`。画面只用 CSS 绘制，不加载图片，也不写内联样式；系统设为减少动态效果时停止动画。
+- 默认值不变：不设置新选项的站点外观与 0.2.2 相同。
+- npm 的 `LoginForm` 同步支持 `scene`、`highlights`、`logoUrl` 和新的布局、配色；演示站的模板页可以直接切换。
+
 ## 0.2.2 — 2026-11-17
 
 - 新增源码 npm 包 `@chatarch/chatlogin`（0.1.0）：无运行时依赖的同源 TypeScript 客户端，覆盖 schema v1 发现、会话、登录、退出和 fresh-CSRF 请求；可选 React 18/19 子入口提供登录与账号菜单。

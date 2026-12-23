@@ -56,14 +56,33 @@ def test_defaults_and_guest_contract():
 
 @pytest.mark.parametrize("appearance", ["system", "light", "dark"])
 def test_appearance_is_orthogonal(appearance):
-    for palette in ("indigo", "forest", "amber"):
-        for layout in ("card", "split"):
+    for palette in ("indigo", "forest", "amber", "sky", "rose"):
+        for layout in ("card", "split", "cover"):
             html = LoginUI(appearance=appearance, palette=palette, layout=layout).render(CONTEXT)
             assert f'data-appearance="{appearance}"' in html
             assert f'data-palette="{palette}"' in html
             assert f'data-layout="{layout}"' in html
     with pytest.raises(ValueError):
         LoginUI(appearance="invalid")
+
+
+def test_scenes_brand_content_and_unchanged_default():
+    html = LoginUI().render(CONTEXT)
+    assert "chatlogin__scene" not in html and "chatlogin__logo" not in html and "chatlogin__highlights" not in html
+    for scene in ("aurora", "waves", "orbit", "grid", "tiles"):
+        html = LoginUI(scene=scene, palette="sky").render(CONTEXT)
+        assert f'data-scene="{scene}"' in html and html.count("<i></i>") == 12
+        assert "style=" not in html
+    html = LoginUI(layout="cover", palette="rose", eyebrow="<b>hi</b>", highlights=["a <i>", "b"], logo_url="/logo.svg").render(CONTEXT)
+    assert 'class="chatlogin__scene"' in html
+    assert "&lt;b&gt;hi&lt;/b&gt;" in html and "<li>a &lt;i&gt;</li><li>b</li>" in html
+    assert 'src="/logo.svg" alt=""' in html
+    for bad in ({"scene": "missing"}, {"logo_url": "https://evil.test/x.png"}):
+        with pytest.raises(ValueError):
+            LoginUI(**bad)
+    for bad in ("text", [1]):
+        with pytest.raises(TypeError):
+            LoginUI(highlights=bad)
 
 
 @pytest.fixture(scope="module")

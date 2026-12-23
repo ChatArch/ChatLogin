@@ -143,8 +143,8 @@ chatlogin.ui
 └── LoginUI(
       title,
       subtitle,
-      palette="indigo" | "forest" | "amber",
-      layout="card" | "split",
+      palette="indigo" | "forest" | "amber" | "sky" | "rose",
+      layout="card" | "split" | "cover",
       appearance="system" | "light" | "dark",
       guest_url=None,
       guest_label="Continue as guest",  # explicit localization override
@@ -153,6 +153,10 @@ chatlogin.ui
       stylesheet_url=None,
       renderer=None,
       script_url=None,
+      scene="plain" | "aurora" | "waves" | "orbit" | "grid" | "tiles",
+      eyebrow="欢迎回来",
+      highlights=(),
+      logo_url=None,
     )
 ```
 

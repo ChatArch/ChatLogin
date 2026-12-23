@@ -14,7 +14,7 @@ from chatlogin import CallbackBackend, ManagedUsers, MemorySessionStore, Princip
 from chatlogin.fastapi import FastAPIAuth
 from chatlogin.managed_web import create_managed_auth
 from chatlogin.security import safe_next
-from chatlogin.ui import LoginUI, PALETTES, LAYOUTS, APPEARANCES
+from chatlogin.ui import LoginUI, PALETTES, LAYOUTS, APPEARANCES, SCENES
 
 ORIGIN = 'https://accounts.example.test'
 TARGET = Path(__file__).resolve().parents[1] / 'tests/fixtures/http-contract.json'
@@ -88,7 +88,7 @@ def contracts():
                       if name != 'chatlogin-page'})
     return sanitized({'provider_version': __version__, 'fixed': fixed, 'managed': managed,
                       'safe_next': [{'input': value, 'expected': safe_next(value)} for value in vectors],
-                      'ui': {'palettes': sorted(PALETTES), 'layouts': sorted(LAYOUTS), 'appearances': sorted(APPEARANCES),
+                      'ui': {'palettes': sorted(PALETTES), 'layouts': sorted(LAYOUTS), 'appearances': sorted(APPEARANCES), 'scenes': sorted(SCENES),
                              'default_classes': classes}})
 
 

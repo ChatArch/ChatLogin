@@ -8,8 +8,9 @@ from urllib.parse import urlsplit
 
 from jinja2 import ChoiceLoader, Environment, FileSystemLoader, PackageLoader, select_autoescape
 
-PALETTES = {"indigo", "forest", "amber"}
-LAYOUTS = {"card", "split"}
+PALETTES = {"indigo", "forest", "amber", "sky", "rose"}
+LAYOUTS = {"card", "split", "cover"}
+SCENES = {"plain", "aurora", "waves", "orbit", "grid", "tiles"}
 APPEARANCES = {"system", "light", "dark"}
 
 
@@ -45,6 +46,10 @@ class LoginUI:
     guest_url: str | None = None
     guest_label: str = "以访客身份继续"
     script_url: str | None = None
+    scene: str = "plain"
+    eyebrow: str = "欢迎回来"
+    highlights: Sequence[str] = field(default_factory=tuple)
+    logo_url: str | None = None
 
     def __post_init__(self) -> None:
         if self.palette not in PALETTES:
@@ -53,6 +58,12 @@ class LoginUI:
             raise ValueError(f"Unknown layout: {self.layout}")
         if self.appearance not in APPEARANCES:
             raise ValueError(f"Unknown appearance: {self.appearance}")
+        if self.scene not in SCENES:
+            raise ValueError(f"Unknown scene: {self.scene}")
+        if (isinstance(self.highlights, str) or not isinstance(self.highlights, Sequence)
+                or any(not isinstance(item, str) for item in self.highlights)):
+            raise TypeError("highlights must be a sequence of strings")
+        object.__setattr__(self, "highlights", tuple(self.highlights))
         name = self.template_name
         if (not isinstance(name, str) or not name or "\\" in name or ":" in name
                 or any(ord(c) < 32 or ord(c) == 127 for c in name)
@@ -66,11 +77,11 @@ class LoginUI:
         object.__setattr__(self, "template_dirs", tuple(self.template_dirs))
         if self.renderer is not None and not callable(self.renderer):
             raise TypeError("renderer must be callable")
-        for name in ("stylesheet_url", "script_url", "guest_url"):
+        for name in ("stylesheet_url", "script_url", "guest_url", "logo_url"):
             value = getattr(self, name)
             if value is not None:
                 _local_url(value, name)
-        for name in ("title", "subtitle", "guest_label"):
+        for name in ("title", "subtitle", "guest_label", "eyebrow"):
             if not isinstance(getattr(self, name), str):
                 raise TypeError(f"{name} must be a string")
 
@@ -86,6 +97,10 @@ class LoginUI:
             "script_url": self.script_url,
             "guest_url": self.guest_url,
             "guest_label": self.guest_label,
+            "scene": self.scene,
+            "eyebrow": self.eyebrow,
+            "highlights": self.highlights,
+            "logo_url": self.logo_url,
         })
         if self.renderer is not None:
             html = self.renderer(data)

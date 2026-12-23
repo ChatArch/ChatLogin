@@ -340,16 +340,27 @@
     "palettes": [
       "amber",
       "forest",
-      "indigo"
+      "indigo",
+      "rose",
+      "sky"
     ],
     "layouts": [
       "card",
+      "cover",
       "split"
     ],
     "appearances": [
       "dark",
       "light",
       "system"
+    ],
+    "scenes": [
+      "aurora",
+      "grid",
+      "orbit",
+      "plain",
+      "tiles",
+      "waves"
     ],
     "default_classes": [
       "chatlogin",
