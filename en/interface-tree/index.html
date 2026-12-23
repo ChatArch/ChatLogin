@@ -1140,8 +1140,59 @@
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>      stylesheet_url=None,
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>      renderer=None,
 <a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>      script_url=None,
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    )
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>      style="classic",
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>      highlights=(),
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>      logo_url=None,
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    )
 </code></pre></div>
+<p><code>style</code> selects a whole page design. Each has its own composition, art, form and wording:</p>
+<table>
+<thead>
+<tr>
+<th><code>style</code></th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classic</code></td>
+<td>The default card/split page, used with <code>palette</code> and <code>layout</code></td>
+</tr>
+<tr>
+<td><code>town</code></td>
+<td>An illustrated town with the form above the street</td>
+</tr>
+<tr>
+<td><code>feed</code></td>
+<td>A slowly moving wall of picture cards; <code>highlights</code> replaces the captions</td>
+</tr>
+<tr>
+<td><code>mascot</code></td>
+<td>A bear and a cat watch the fields and cover their eyes for the password</td>
+</tr>
+<tr>
+<td><code>poster</code></td>
+<td>A colour-block poster filled by the site name</td>
+</tr>
+<tr>
+<td><code>night</code></td>
+<td>A moonlit camp with the form on the right</td>
+</tr>
+<tr>
+<td><code>notebook</code></td>
+<td>An open notebook; <code>highlights</code> is the checklist on the left page</td>
+</tr>
+<tr>
+<td><code>minimal</code></td>
+<td>Large type, white space and one dot</td>
+</tr>
+<tr>
+<td><code>terminal</code></td>
+<td>A terminal window</td>
+</tr>
+</tbody>
+</table>
+<p><code>appearance</code> applies to <code>town</code>, <code>feed</code>, <code>mascot</code> and <code>minimal</code>; the others have a single look. <code>palette</code> and <code>layout</code> do not affect these pages. Their built-in wording is Chinese. <code>logo_url</code> is a same-origin image. All art is inline SVG, and animation follows the reduced-motion setting. A host <code>template_name</code> or <code>renderer</code> takes precedence. Custom HTTP hosts must also serve <code>style-base.css</code> and <code>style-&lt;name&gt;.css</code> under <code>assets_path</code>; the React <code>LoginForm</code> has the classic look only.</p>
 <p>Host templates in <code>template_dirs</code> take precedence over packaged templates. A host template can extend <code>chatlogin/login.html</code> and override one block, replace the whole page, or a callable renderer can return HTML directly.</p>
 <h2 id="minimal-host-backend">Minimal Host Backend<a class="headerlink" href="#minimal-host-backend" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">chatlogin</span><span class="w"> </span><span class="kn">import</span> <span class="n">CallbackBackend</span><span class="p">,</span> <span class="n">Principal</span><span class="p">,</span> <span class="n">Role</span><span class="p">,</span> <span class="n">verify_pbkdf2</span>

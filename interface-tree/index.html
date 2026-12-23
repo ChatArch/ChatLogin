@@ -1140,8 +1140,59 @@
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>      stylesheet_url=None,
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>      renderer=None,
 <a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>      script_url=None,
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    )
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>      style="classic",
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>      highlights=(),
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>      logo_url=None,
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    )
 </code></pre></div>
+<p><code>style</code> 选择整页设计，每套都有自己的构图、插画、表单样式和文案：</p>
+<table>
+<thead>
+<tr>
+<th><code>style</code></th>
+<th>页面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classic</code></td>
+<td>默认的卡片/分栏页，配合 <code>palette</code> 与 <code>layout</code></td>
+</tr>
+<tr>
+<td><code>town</code></td>
+<td>插画小镇，表单在街道上方</td>
+</tr>
+<tr>
+<td><code>feed</code></td>
+<td>缓慢滚动的图文卡片墙，<code>highlights</code> 可换成站点自己的标题</td>
+</tr>
+<tr>
+<td><code>mascot</code></td>
+<td>小熊和小猫看着输入框，填密码时捂眼睛</td>
+</tr>
+<tr>
+<td><code>poster</code></td>
+<td>站名占满版面的撞色海报</td>
+</tr>
+<tr>
+<td><code>night</code></td>
+<td>月夜营地，表单在右侧</td>
+</tr>
+<tr>
+<td><code>notebook</code></td>
+<td>摊开的手账，<code>highlights</code> 是左页的清单</td>
+</tr>
+<tr>
+<td><code>minimal</code></td>
+<td>大字、留白和一个圆点</td>
+</tr>
+<tr>
+<td><code>terminal</code></td>
+<td>终端窗口</td>
+</tr>
+</tbody>
+</table>
+<p><code>appearance</code> 对 <code>town</code>、<code>feed</code>、<code>mascot</code>、<code>minimal</code> 有效，其余几套只有一种明暗。<code>palette</code>和 <code>layout</code> 不影响这些页面。<code>logo_url</code> 是同源图片。插画都是页面内的 SVG，动画会遵循系统的“减少动态效果”。指定了自有 <code>template_name</code> 或 <code>renderer</code> 时以宿主的为准。自定义 HTTP 宿主还须在 <code>assets_path</code> 下提供 <code>style-base.css</code> 和 <code>style-&lt;name&gt;.css</code>；React <code>LoginForm</code> 目前只有经典样式。</p>
 <p>宿主模板放在 <code>template_dirs</code> 中并优先于包内模板。可以 <code>{% extends "chatlogin/login.html" %}</code> 覆盖单个 block，也可以提供整页模板，或传入直接返回 HTML 的 renderer。</p>
 <h2 id="_3">最小后端接入<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">chatlogin</span><span class="w"> </span><span class="kn">import</span> <span class="n">CallbackBackend</span><span class="p">,</span> <span class="n">Principal</span><span class="p">,</span> <span class="n">Role</span><span class="p">,</span> <span class="n">verify_pbkdf2</span>

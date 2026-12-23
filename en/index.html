@@ -954,7 +954,7 @@
 <a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="k">return</span> <span class="n">principal</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()</span>
 </code></pre></div>
 <p>See <code>examples/demo_fastapi.py</code> for a runnable synthetic-account demo.</p>
-<p>For application-managed accounts, new consumers explicitly require <code>ChatLogin&gt;=0.2.0,&lt;0.3.0</code>, let an operator run <code>chatlogin users bootstrap</code> with an environment-variable name, then mount <code>create_managed_auth(instance=..., origin=...)</code>. It does not migrate old user stores or replace host <code>require_owner</code> business authorization; see <a href="managed-users/">Managed Users</a>.</p>
+<p>For application-managed accounts, new consumers explicitly require <code>ChatLogin&gt;=0.2.0,&lt;0.4.0</code>, let an operator run <code>chatlogin users bootstrap</code> with an environment-variable name, then mount <code>create_managed_auth(instance=..., origin=...)</code>. It does not migrate old user stores or replace host <code>require_owner</code> business authorization; see <a href="managed-users/">Managed Users</a>.</p>
 <h2 id="three-frontend-levels">Three Frontend Levels<a class="headerlink" href="#three-frontend-levels" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
