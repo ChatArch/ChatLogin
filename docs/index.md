@@ -87,7 +87,7 @@ def private(principal=Depends(auth.current_user)):
 
 完整可运行示例见仓库 `examples/demo_fastapi.py`，仅使用临时合成账号。
 
-需要应用自管账户时，新消费者显式依赖 `ChatLogin>=0.2.0,<0.3.0`，由操作员先以环境变量名执行 `chatlogin users bootstrap`，再挂载 `create_managed_auth(instance=..., origin=...)`。它不会迁移旧用户库，也不替代宿主 `require_owner` 业务授权；见[托管用户](managed-users.md)。
+需要应用自管账户时，新消费者显式依赖 `ChatLogin>=0.2.0,<0.4.0`，由操作员先以环境变量名执行 `chatlogin users bootstrap`，再挂载 `create_managed_auth(instance=..., origin=...)`。它不会迁移旧用户库，也不替代宿主 `require_owner` 业务授权；见[托管用户](managed-users.md)。
 
 ## 前端三种接入
 

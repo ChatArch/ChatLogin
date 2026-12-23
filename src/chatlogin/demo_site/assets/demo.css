@@ -120,3 +120,4 @@ footer { display:flex; justify-content:space-between; gap:1rem; padding-top:1.2r
 
 .workspace { align-content:start; }
 .workspace[data-state="guest"] [data-logout] { display:none; }
+.playground__inputs [hidden]{display:none}

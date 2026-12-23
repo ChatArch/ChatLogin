@@ -1,5 +1,10 @@
 # 更新日志
 
+## 0.3.0 — 2026-12-22
+
+- `LoginUI(style=...)` 新增八套整页登录设计：`town`、`feed`、`mascot`、`poster`、`night`、`notebook`、`minimal`、`terminal`；默认仍是 `classic`，页面不变。新增 `highlights` 与同源 `logo_url`。
+- 演示站 `/templates` 可切换全部风格。
+
 ## 0.2.2 — 2026-11-17
 
 - 新增源码 npm 包 `@chatarch/chatlogin`（0.1.0）：无运行时依赖的同源 TypeScript 客户端，覆盖 schema v1 发现、会话、登录、退出和 fresh-CSRF 请求；可选 React 18/19 子入口提供登录与账号菜单。

@@ -1,0 +1,28 @@
+{% extends "chatlogin/styles/_page.html" %}
+{% import "chatlogin/styles/_form.html" as ui with context %}
+{% set art = {
+ 'coffee': '<path fill="#ffe1c2" d="M0 0h200v150H0z"/><path fill="#fff" d="M55 55h80v40a30 30 0 0 1-30 30H85a30 30 0 0 1-30-30z"/><path fill="none" stroke="#fff" stroke-width="10" d="M135 68h12a14 14 0 0 1 0 30h-14"/><ellipse cx="95" cy="57" rx="36" ry="7" fill="#7b4a2e"/><path fill="none" stroke="#e29a63" stroke-width="5" stroke-linecap="round" d="M80 40q-8-10 0-18M98 40q-8-10 0-18M116 40q-8-10 0-18"/>',
+ 'peak': '<path fill="#bfe3ff" d="M0 0h200v190H0z"/><circle cx="150" cy="45" r="20" fill="#fff3c4"/><path fill="#5b8def" d="M-10 190L70 60l80 130z"/><path fill="#fff" d="M70 60l25 40-14-6-11 12-12-12-13 6z"/><path fill="#3e6fd0" d="M80 190l60-90 80 90z"/><path fill="#2f9e79" d="M0 170q60-24 110 0t90-6v30H0z"/>',
+ 'cat': '<path fill="#ffd0d8" d="M0 0h200v170H0z"/><path fill="#fff" d="M50 170V92l-4-44 34 22h40l34-22-4 44v78z"/><path fill="#f2a65a" d="M50 92l-4-44 34 22-6 26zM150 92l4-44-34 22 6 26z"/><g fill="#33211a"><circle cx="80" cy="108" r="7"/><circle cx="120" cy="108" r="7"/></g><path fill="#ff7b86" d="M93 120h14l-7 8z"/><path fill="none" stroke="#33211a" stroke-width="4" stroke-linecap="round" d="M100 128q-8 10-16 2M100 128q8 10 16 2"/>',
+ 'plant': '<path fill="#d9f2dc" d="M0 0h200v200H0z"/><path fill="#e88560" d="M64 130h72l-10 52H74z"/><path fill="#cf6b48" d="M58 122h84v14H58z"/><path fill="#2f9e6b" d="M98 122Q40 112 40 62q52 4 60 58zM102 122q58-10 62-66-56 6-64 64z"/><path fill="#46bd86" d="M100 122Q70 70 100 22q30 48 0 100z"/>',
+ 'book': '<path fill="#fff0b8" d="M0 0h200v140H0z"/><path fill="#6f7bf7" d="M24 38h72l6 8 6-8h70v76h-68l-8 8-8-8H24z"/><path fill="#fff" d="M32 32q40-6 68 10v66q-28-14-68-8zM168 32q-40-6-68 10v66q28-14 68-8z"/><path stroke="#c6ccf5" stroke-width="4" stroke-linecap="round" d="M44 50q24-2 44 6M44 66q24-2 44 6M156 50q-24-2-44 6M156 66q-24-2-44 6"/>',
+ 'camera': '<path fill="#d6d9ff" d="M0 0h200v160H0z"/><path fill="#30364f" d="M40 58h30l10-16h40l10 16h30v68H40z"/><circle cx="100" cy="92" r="28" fill="#fff"/><circle cx="100" cy="92" r="20" fill="#4aa3f0"/><circle cx="92" cy="84" r="6" fill="#fff"/><path fill="#ff5a6e" d="M142 66h10v8h-10z"/>',
+ 'noodle': '<path fill="#ffc9b0" d="M0 0h200v180H0z"/><path fill="#fff6e0" d="M40 88q60-26 120 0-8 14-60 14T40 88z"/><path fill="none" stroke="#f3c54b" stroke-width="6" d="M56 88q10-14 20 0t20 0 20 0 20 0"/><path fill="#d9434e" d="M34 90h132q-4 56-44 62v8H78v-8q-40-6-44-62z"/><path stroke="#fff" stroke-width="5" d="M44 108h112"/><path stroke="#7a4b38" stroke-width="6" stroke-linecap="round" d="M120 82l44-62M132 84l44-58"/><circle cx="82" cy="82" r="11" fill="#fff"/><circle cx="82" cy="82" r="5" fill="#ffb02e"/>',
+ 'wave': '<path fill="#ffb199" d="M0 0h200v180H0z"/><circle cx="100" cy="78" r="38" fill="#fff0b8"/><path fill="#2f8fd0" d="M0 100q25-18 50 0t50 0 50 0 50 0v80H0z"/><path fill="#1f6fae" d="M0 130q25-18 50 0t50 0 50 0 50 0v50H0z"/><path fill="#fff" d="M84 96h40l-8 12H92zM102 92V56l24 34z"/>',
+ 'record': '<path fill="#c8f0e4" d="M0 0h200v200H0z"/><circle cx="100" cy="100" r="66" fill="#23262f"/><g fill="none" stroke="#454a58" stroke-width="3"><circle cx="100" cy="100" r="54"/><circle cx="100" cy="100" r="42"/></g><circle cx="100" cy="100" r="24" fill="#ff5a6e"/><circle cx="100" cy="100" r="5" fill="#fff"/>',
+ 'cake': '<path fill="#e6d8ff" d="M0 0h200v150H0z"/><path fill="#fff" d="M44 74h112v54H44z"/><path fill="#ff8fa3" d="M44 74h112v16a14 14 0 0 1-28 0 14 14 0 0 1-28 0 14 14 0 0 1-28 0 14 14 0 0 1-28 0z"/><path stroke="#ffb02e" stroke-width="6" d="M100 74V50"/><path fill="#ff7a3d" d="M100 28q12 14 0 22-12-8 0-22z"/><path fill="#c9b3f5" d="M34 128h132v8H34z"/>'
+} %}
+{% set heights = {'coffee':150,'peak':190,'cat':170,'plant':200,'book':140,'camera':160,'noodle':180,'wave':180,'record':200,'cake':150} %}
+{% set defaults = ['今天这杯，刚刚好','翻过这座山，风很大','它又占了我的椅子','阳台的第三棵','睡前读十页','随手拍的一条街','深夜面馆','赶上最后一班日落','循环了一整天','给自己过个小节日'] %}
+{% macro note(kind, n) %}<article class="note"><svg viewBox="0 0 200 {{ heights[kind] }}">{{ art[kind] | safe }}</svg><p>{{ highlights[n % highlights|length] if highlights else defaults[n] }}</p><footer><i class="face f{{ n % 5 }}"></i><b></b><svg class="heart" viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg></footer></article>{% endmacro %}
+{% block page %}
+<div class="wall" aria-hidden="true">
+{% set kinds = heights.keys() | list %}
+{% for col in range(7) %}<div class="column">{% for twice in range(2) %}{% for k in range(5) %}{% set n = (col*3 + k*7) % 10 %}{{ note(kinds[n], n) }}{% endfor %}{% endfor %}</div>{% endfor %}
+</div>
+<section class="sheet">
+  <p class="bubble">登录后，接着看你喜欢的</p>
+  {{ ui.logo() }}<h1>{{ title }}</h1><p class="lead">{{ subtitle }}</p>
+  {{ ui.login_form(user_hint='输入账号', password_hint='输入密码') }}
+</section>
+{% endblock %}

@@ -14,7 +14,7 @@
 
 ## 托管用户快速开始（0.2.0）
 
-新应用需要自管账户时，显式依赖 `ChatLogin>=0.2.0,<0.3.0`。先由可信操作员在安全环境中提供 `APP_BOOTSTRAP_CREDENTIAL`，再把环境变量名交给 bootstrap；不要把凭据值写入命令行：
+新应用需要自管账户时，显式依赖 `ChatLogin>=0.2.0,<0.4.0`。先由可信操作员在安全环境中提供 `APP_BOOTSTRAP_CREDENTIAL`，再把环境变量名交给 bootstrap；不要把凭据值写入命令行：
 
 ```bash
 chatlogin users bootstrap operator --instance my-site --password-env APP_BOOTSTRAP_CREDENTIAL
@@ -87,6 +87,7 @@ python app.py
 | 你希望保留什么 | 修改方式 | 宿主负责什么 |
 | --- | --- | --- |
 | 直接使用默认 UI | `ui=LoginUI(palette="forest", layout="split")` | 账户来源、业务路由 |
+| 换一套整页设计 | `ui=LoginUI(style="town")`，可选风格见[接口树](interface-tree.md) | 账户来源、业务路由 |
 | 自有模板与品牌 | `LoginUI(template_dirs=("templates",), template_name="host/login.html")` | 模板安全、静态资源 |
 | 原有 HTML/JS | `ui=None` | 表单、错误反馈、登录后的跳转 |
 | 标准库 HTTP 宿主 | `LoginUI.render(context)` | Cookie、Origin、CSRF 与 HTTP 路由 |

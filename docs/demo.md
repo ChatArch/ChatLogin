@@ -58,7 +58,7 @@ chatlogin serve --managed-demo
 
 四种模式各自使用 cookie 名与 session namespace。登录成功后的工作区显示安全身份、宿主拥有的合成记录、真实数据归属校验，以及受保护读取、CSRF检查与退出操作。页面与日志不展示 session token、cookie、密码 hash 或 CSRF 值。CSRF 只在同源 session/login JSON 中返回给浏览器以执行安全写操作；会话 token 只通过 HttpOnly Cookie 交付。
 
-模板游乐场在 `/templates`，预览由实际 `LoginUI.render()` 生成。它只接受三个色板、两个布局、`light`/`dark`/`system` 与 guest 开关，并生成可复制的精确 Python 配置；不接受任意 HTML 或文件路径。
+模板游乐场在 `/templates`，预览由实际 `LoginUI.render()` 生成。它只接受九种风格、经典款的三个色板与两个布局、`light`/`dark`/`system` 与 guest 开关，并生成可复制的精确 Python 配置；不接受任意 HTML 或文件路径。
 
 健康与版本读回：
 

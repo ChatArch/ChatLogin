@@ -1,0 +1,16 @@
+{% extends "chatlogin/styles/_page.html" %}
+{% import "chatlogin/styles/_form.html" as ui with context %}
+{% set plans = highlights or ['把昨天没看完的看完', '记下一个新想法', '早点睡（尽量）'] %}
+{% block page %}
+<div class="book">
+  <section class="leaf left">
+    <span class="tape"></span>{{ ui.logo() }}
+    <p class="date">今天，天气不错</p><h1>{{ title }}</h1><p class="lead">{{ subtitle }}</p>
+    <ul>{% for item in plans %}<li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 6q10-3 20-1-1 9 0 19-10 1-20 0 1-9 0-18z"/>{% if loop.first %}<path class="tick" d="M8 14l5 6L25 2"/>{% endif %}</svg>{{ item }}</li>{% endfor %}</ul>
+    <svg class="doodle" viewBox="0 0 320 150" aria-hidden="true"><g fill="none" stroke="#3b4a6b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe08a" d="M44 40a22 22 0 1 0 1 0zM44 26V12M44 98v-12M12 62H0M88 62H76M22 40l-9-9M66 40l9-9M22 84l-9 9M66 84l9 9"/><path fill="#fff" d="M116 128q-8-52 18-56l6-24 16 18h22l16-18 6 24q24 8 14 56z"/><path d="M146 92v8M186 92v8M158 106q8 8 8 0 0 8 8 0M214 124q34 4 28-32M128 100l-20-4M128 108l-20 4"/><path fill="#ff9d8a" d="M262 134v-30q18-14 36 0v30zM298 112q18-2 14 12-4 8-14 6"/><path d="M272 92q-6-8 0-14M286 92q-6-8 0-14"/><path d="M104 136h206"/></g></svg>
+    <svg class="sticker" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M50 2q14 18 34 12 0 22 14 36-16 14-14 34-22-2-34 14-14-16-34-14 2-20-14-34Q18 36 16 14q22 4 34-12z"/><path fill="#ff8fa3" d="M50 12q12 14 26 10 0 18 12 28-12 12-12 28-16-2-26 10-12-12-26-10 0-16-12-28 12-10 12-28 16 4 26-10z"/><g fill="#5a2333"><circle cx="38" cy="46" r="4"/><circle cx="62" cy="46" r="4"/></g><path fill="none" stroke="#5a2333" stroke-width="4" stroke-linecap="round" d="M38 58q12 14 24 0"/></svg>
+  </section>
+  <section class="leaf right"><svg class="clip" viewBox="0 0 40 90" aria-hidden="true"><path fill="none" stroke="#6b7a90" stroke-width="5" stroke-linecap="round" d="M12 26v42a9 9 0 0 0 18 0V18a13 13 0 0 0-26 0v50"/></svg>
+    <h2>签个到</h2>{{ ui.login_form(user='姓名：', password='口令：', button='翻开') }}</section>
+</div>
+{% endblock %}

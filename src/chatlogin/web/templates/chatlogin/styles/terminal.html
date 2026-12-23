@@ -1,0 +1,13 @@
+{% extends "chatlogin/styles/_page.html" %}
+{% import "chatlogin/styles/_form.html" as ui with context %}
+{% block page %}
+<section class="window">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>login — 80×24</span></div>
+  <div class="screen">{{ ui.logo() }}
+    <p class="cmd" aria-hidden="true">~ $ connect <b>{{ title }}</b></p>
+    <p class="dim" aria-hidden="true">[ ok ] 找到主机</p><p class="dim" aria-hidden="true">[ ok ] 建立加密通道</p><p class="dim" aria-hidden="true">[ .. ] 等待身份确认</p>
+    <h1>{{ title }}</h1><p class="lead"># {{ subtitle }}</p>
+    {{ ui.login_form(user='login:', password='password:', button='[ 回车登录 ↵ ]') }}
+  </div>
+</section>
+{% endblock %}

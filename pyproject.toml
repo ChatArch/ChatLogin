@@ -45,5 +45,5 @@ where = ["src"]
 include-package-data = true
 
 [tool.setuptools.package-data]
-"chatlogin.web" = ["templates/chatlogin/*.html", "assets/*"]
+"chatlogin.web" = ["templates/chatlogin/*.html", "templates/chatlogin/styles/*.html", "assets/*"]
 "chatlogin.demo_site" = ["templates/*.html", "assets/*"]

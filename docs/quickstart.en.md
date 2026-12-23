@@ -14,7 +14,7 @@ For discovery and host-page navigation, start with [New Service Onboarding](serv
 
 ## Managed Users Quick Start (0.2.0)
 
-When a new application needs its own account directory, explicitly require `ChatLogin>=0.2.0,<0.3.0`. A trusted operator first makes `APP_BOOTSTRAP_CREDENTIAL` available in a protected environment, then passes its variable name to bootstrap; never put the credential value on the command line:
+When a new application needs its own account directory, explicitly require `ChatLogin>=0.2.0,<0.4.0`. A trusted operator first makes `APP_BOOTSTRAP_CREDENTIAL` available in a protected environment, then passes its variable name to bootstrap; never put the credential value on the command line:
 
 ```bash
 chatlogin users bootstrap operator --instance my-site --password-env APP_BOOTSTRAP_CREDENTIAL
@@ -87,6 +87,7 @@ The sample uses single-process memory sessions that disappear on restart. Produc
 | Preserve | Configuration | Host responsibility |
 | --- | --- | --- |
 | Default UI | `ui=LoginUI(palette="forest", layout="split")` | Account source and business routes |
+| Another page design | `ui=LoginUI(style="town")`; see the [interface tree](interface-tree.en.md) for all styles | Account source and business routes |
 | Host branding/templates | `LoginUI(template_dirs=("templates",), template_name="host/login.html")` | Trusted templates and static assets |
 | Existing HTML/JS | `ui=None` | Form, error feedback and navigation |
 | Standard-library HTTP host | `LoginUI.render(context)` | Cookies, Origin, CSRF and HTTP routes |

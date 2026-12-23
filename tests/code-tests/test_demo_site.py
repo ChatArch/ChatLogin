@@ -152,4 +152,7 @@ def test_template_playground_uses_login_ui_and_bounded_choices(demo_client):
     assert 'data-layout="split"' in preview.text
     assert 'data-appearance="dark"' in preview.text
     assert "访客" in preview.text
+    town = client.get("/playground/preview?style=town")
+    assert town.status_code == 200 and 'data-style="town"' in town.text
+    assert client.get("/playground/preview?style=unknown").status_code == 400
     assert client.get("/playground/preview?palette=unknown").status_code == 400

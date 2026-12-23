@@ -1,0 +1,31 @@
+{% extends "chatlogin/styles/_page.html" %}
+{% import "chatlogin/styles/_form.html" as ui with context %}
+{% block page %}
+<svg class="art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="blob b1" d="M-80 520q120-220 330-120t140 330-330 160-140-370z"/><path class="blob b2" d="M900-60q260-60 380 120t-60 280-330-90 10-310z"/>
+  <g class="bits" fill="none" stroke-width="9" stroke-linecap="round"><path stroke="#ff8a5c" d="M170 170l26 26M196 170l-26 26"/><circle cx="1010" cy="560" r="17" stroke="#3dbfa3"/><path stroke="#ffbe3d" d="M250 620q14-24 28 0t28 0 28 0"/><path stroke="#6f7bf7" d="M960 230l18 30h-36z"/><circle cx="350" cy="110" r="7" stroke="#6f7bf7"/><circle cx="880" cy="700" r="7" stroke="#ff8a5c"/></g>
+</svg>
+<div class="stage">
+  <div class="bubble"><p class="hello">嗨，又见面了！</p><p class="hush" aria-hidden="true">放心，我们不偷看</p></div>
+  <svg class="pals" viewBox="0 0 420 190" aria-hidden="true">
+    <g class="bear">
+      <circle cx="72" cy="58" r="25" fill="#b9754a"/><circle cx="72" cy="58" r="13" fill="#f3c39c"/><circle cx="178" cy="58" r="25" fill="#b9754a"/><circle cx="178" cy="58" r="13" fill="#f3c39c"/>
+      <path fill="#c98556" d="M40 200v-70q0-86 85-86t85 86v70z"/>
+      <ellipse cx="125" cy="138" rx="36" ry="28" fill="#f7dcc1"/><path fill="#4a2f22" d="M112 122h26q0 15-13 15t-13-15z"/><path fill="none" stroke="#4a2f22" stroke-width="5" stroke-linecap="round" d="M125 137v8q-10 12-18 3M125 145q10 12 18 3"/>
+      <circle cx="68" cy="136" r="12" fill="#f29a7a" opacity=".7"/><circle cx="182" cy="136" r="12" fill="#f29a7a" opacity=".7"/>
+      <g class="eyes"><circle cx="92" cy="106" r="9" fill="#33211a"/><circle cx="158" cy="106" r="9" fill="#33211a"/><circle cx="95" cy="102" r="3" fill="#fff"/><circle cx="161" cy="102" r="3" fill="#fff"/></g>
+      <g class="paw left"><path fill="#b9754a" d="M34 400v-192a30 30 0 0 1 60 0v192z"/><g fill="#f3c39c"><circle cx="64" cy="214" r="10"/><circle cx="50" cy="196" r="5"/><circle cx="64" cy="190" r="5"/><circle cx="78" cy="196" r="5"/></g></g>
+      <g class="paw right"><path fill="#b9754a" d="M156 400v-192a30 30 0 0 1 60 0v192z"/><g fill="#f3c39c"><circle cx="186" cy="214" r="10"/><circle cx="172" cy="196" r="5"/><circle cx="186" cy="190" r="5"/><circle cx="200" cy="196" r="5"/></g></g>
+    </g>
+    <g class="cat">
+      <path fill="#4b5263" d="M238 96l6-62 42 32zM382 96l-6-62-42 32z"/><path fill="#ffaaa5" d="M249 78l3-26 19 15zM371 78l-3-26-19 15z"/>
+      <path fill="#59627a" d="M230 200v-62q0-80 80-80t80 80v62z"/><path fill="#fff" d="M310 112q34 0 34 30 0 24-34 24t-34-24q0-30 34-30z"/><path fill="#ff8f87" d="M302 128h16l-8 9z"/><path fill="none" stroke="#2b3040" stroke-width="4" stroke-linecap="round" d="M310 137v6q-8 10-16 3M310 143q8 10 16 3M262 134l-28-6M262 145l-28 4M358 134l28-6M358 145l28 4"/>
+      <g class="eyes"><ellipse cx="280" cy="112" rx="13" ry="15" fill="#ffd54f"/><ellipse cx="340" cy="112" rx="13" ry="15" fill="#ffd54f"/><ellipse cx="280" cy="112" rx="6" ry="12" fill="#22263a"/><ellipse cx="340" cy="112" rx="6" ry="12" fill="#22263a"/></g>
+      <g class="paw left"><path fill="#fff" d="M224 400v-190a28 28 0 0 1 56 0v190z"/><path stroke="#c9cedb" stroke-width="4" stroke-linecap="round" d="M243 190v12M261 190v12"/></g>
+      <g class="paw right"><path fill="#fff" d="M340 400v-190a28 28 0 0 1 56 0v190z"/><path stroke="#c9cedb" stroke-width="4" stroke-linecap="round" d="M359 190v12M377 190v12"/></g>
+    </g>
+  </svg>
+  <section class="card">{{ ui.logo() }}<h1>{{ title }}</h1><p class="lead">{{ subtitle }}</p>
+    {{ ui.login_form(user='你是谁？', password='暗号是？', button='开门！') }}</section>
+</div>
+{% endblock %}

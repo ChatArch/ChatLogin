@@ -19,7 +19,7 @@ Headless does not require another auth microservice. Mount JSON routes in the ex
 
 ## Managed-Users Preset (0.2.0)
 
-New consumers can require `ChatLogin>=0.2.0,<0.3.0` and use `ManagedUsers.for_instance(...)`, or let `create_managed_auth(instance=..., origin=...)` create the service. First run `chatlogin users bootstrap USERNAME --instance NAME --password-env KEY` for an empty instance; KEY names an environment variable. The default `/auth` mount supplies login, `/users`, `/profile`, and protected user APIs while retaining Host/Origin, session, CSRF, and role checks.
+New consumers can require `ChatLogin>=0.2.0,<0.4.0` and use `ManagedUsers.for_instance(...)`, or let `create_managed_auth(instance=..., origin=...)` create the service. First run `chatlogin users bootstrap USERNAME --instance NAME --password-env KEY` for an empty instance; KEY names an environment variable. The default `/auth` mount supplies login, `/users`, `/profile`, and protected user APIs while retaining Host/Origin, session, CSRF, and role checks.
 
 This is an application-account-directory preset. It does not migrate old user stores or make owner/admin a business-resource bypass. Fixed accounts, callbacks, and the ChatVoice adapter keep host-owned account management, and an existing ChatVoice `<0.2` consumer does not change because of this preset. See [Managed Users](managed-users.md) for the role matrix, owner transfer, templates/renderers/headless, and standalone demo.
 

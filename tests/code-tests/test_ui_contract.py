@@ -1,10 +1,11 @@
 """UI contracts; opt in to the bounded offline browser suite via env."""
 import os
+import re
 from pathlib import Path
 
 import pytest
 
-from chatlogin.ui import LoginUI
+from chatlogin.ui import STYLES, LoginUI
 
 CONTEXT = {"assets_path": "/auth/assets", "login_url": "/auth/login",
            "session_url": "/auth/session", "next": "/private"}
@@ -64,6 +65,39 @@ def test_appearance_is_orthogonal(appearance):
             assert f'data-layout="{layout}"' in html
     with pytest.raises(ValueError):
         LoginUI(appearance="invalid")
+
+
+@pytest.mark.parametrize("style", STYLES[1:])
+def test_designed_pages_keep_the_login_contract(style):
+    html = LoginUI(style=style, title="<b>站名</b>", highlights=["<i>一句话</i>"], logo_url="/logo.svg",
+                   guest_url="/guest", guest_label="访客").render(CONTEXT)
+    assert f'data-style="{style}"' in html and f"/style-{style}.css" in html
+    assert 'data-session-url="/auth/session"' in html and 'src="/logo.svg"' in html
+    for name in ("username", "password", "next"):
+        assert html.count(f'name="{name}"') == 1
+    assert html.count('class="status chatlogin__status"') == 1 and 'href="/guest"' in html
+    assert "&lt;b&gt;站名" in html and "<b>站名" not in html and "<i>一句话" not in html
+    # The served page forbids inline styles, inline scripts and foreign origins.
+    assert not re.search(r"\sstyle=|<style|\son[a-z]+=|https?://", html)
+
+
+def test_designed_page_assets_are_served():
+    from chatlogin.fastapi import _ALLOWED_ASSETS
+    assets = Path(__file__).parents[2] / "src/chatlogin/web/assets"
+    for name in ("base", *STYLES[1:]):
+        assert f"style-{name}.css" in _ALLOWED_ASSETS and (assets / f"style-{name}.css").is_file()
+
+
+def test_style_choice_and_host_template_precedence(tmp_path):
+    assert LoginUI().render(CONTEXT) == LoginUI(style="classic").render(CONTEXT)
+    (tmp_path / "host.html").write_text("host page", encoding="utf-8")
+    assert LoginUI(style="town", template_dirs=(tmp_path,), template_name="host.html").render(CONTEXT) == "host page"
+    with pytest.raises(ValueError):
+        LoginUI(style="unknown")
+    with pytest.raises(TypeError):
+        LoginUI(highlights="one string")
+    with pytest.raises(ValueError):
+        LoginUI(logo_url="https://example.com/logo.svg")
 
 
 @pytest.fixture(scope="module")

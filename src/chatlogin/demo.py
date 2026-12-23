@@ -36,7 +36,7 @@ from . import (
 )
 from .backends import ChatVoiceAuth
 from .fastapi import CookieSettings, FastAPIAuth
-from .ui import APPEARANCES, LAYOUTS, PALETTES, LoginUI
+from .ui import APPEARANCES, LAYOUTS, PALETTES, STYLES, LoginUI
 
 DEMO_USERNAME = "demo"
 DEMO_PASSWORD = "chatlogin-demo"
@@ -375,14 +375,18 @@ def create_demo_app(*, origin: str) -> FastAPI:
     @app.get("/playground/preview", response_class=HTMLResponse)
     async def preview(
         palette: str = "indigo", layout: str = "card", appearance: str = "system", guest: int = 0,
+        style: str = "classic", title: str = "示例应用",
     ):
-        if palette not in PALETTES or layout not in LAYOUTS or appearance not in APPEARANCES or guest not in {0, 1}:
+        if palette not in PALETTES or layout not in LAYOUTS or appearance not in APPEARANCES or guest not in {0, 1} or style not in STYLES or len(title) > 40:
             raise HTTPException(400, "Unsupported preview choice")
         ui = LoginUI(
             title="示例应用登录", subtitle="登录后继续演示体验。",
             palette=palette, layout=layout, appearance=appearance,
             guest_url="/guest?mode=password" if guest else None,
             script_url=demo_script, stylesheet_url=f"/assets/demo-login.css?v={__version__}",
+        ) if style == "classic" else LoginUI(
+            title=title, subtitle="今天也来逛逛", style=style, appearance=appearance,
+            guest_url="/guest?mode=password" if guest else None,
         )
         html = ui.render({
             "login_url": "/demo/password/login", "session_url": "/demo/password/session",

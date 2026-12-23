@@ -153,8 +153,27 @@ chatlogin.ui
       stylesheet_url=None,
       renderer=None,
       script_url=None,
+      style="classic",
+      highlights=(),
+      logo_url=None,
     )
 ```
+
+`style` selects a whole page design. Each has its own composition, art, form and wording:
+
+| `style` | Page |
+| --- | --- |
+| `classic` | The default card/split page, used with `palette` and `layout` |
+| `town` | An illustrated town with the form above the street |
+| `feed` | A slowly moving wall of picture cards; `highlights` replaces the captions |
+| `mascot` | A bear and a cat watch the fields and cover their eyes for the password |
+| `poster` | A colour-block poster filled by the site name |
+| `night` | A moonlit camp with the form on the right |
+| `notebook` | An open notebook; `highlights` is the checklist on the left page |
+| `minimal` | Large type, white space and one dot |
+| `terminal` | A terminal window |
+
+`appearance` applies to `town`, `feed`, `mascot` and `minimal`; the others have a single look. `palette` and `layout` do not affect these pages. Their built-in wording is Chinese. `logo_url` is a same-origin image. All art is inline SVG, and animation follows the reduced-motion setting. A host `template_name` or `renderer` takes precedence. Custom HTTP hosts must also serve `style-base.css` and `style-<name>.css` under `assets_path`; the React `LoginForm` has the classic look only.
 
 Host templates in `template_dirs` take precedence over packaged templates. A host template can extend `chatlogin/login.html` and override one block, replace the whole page, or a callable renderer can return HTML directly.
 
