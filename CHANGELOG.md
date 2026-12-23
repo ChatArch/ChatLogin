@@ -25,7 +25,7 @@
 - 新增 ChatVoice legacy schema 托管用户 facade：`ChatVoiceManagedStore`、`initialize_chatvoice_managed_schema` 与一次性 `adopt_owner`，用于在保留原 `accounts` / `auth_sessions`、稳定用户 ID、密码材料、原始账号文本和业务 `owner_id` 的前提下接入用户管理。
 - 修复 legacy adapter 的 managed schema 采用细节：启用管理元数据后使用 metadata-aware 账号键匹配大小写变体，拒绝规范化冲突，并保持未启用管理元数据的旧库继续精确账号匹配；管理写入不改写混合大小写账号或原 ID。
 - `chatlogin serve --managed-demo` 提供独立 in-memory 三角色公开合成演示；默认 `serve` 保持原四后端演示。该功能不迁移旧用户库，也不声明 SSO、OAuth 或 MFA。
-- 同步中英文 README、MkDocs、CLI 树、能力地图、接口树、快速接入与演示文档；新消费者应显式采用 `ChatLogin>=0.2.0,<0.4.0`，既有 ChatVoice `<0.2` 依赖不受影响。
+- 同步中英文 README、MkDocs、CLI 树、能力地图、接口树、快速接入与演示文档；新消费者应显式采用 `ChatLogin>=0.2.0,<0.3.0`，既有 ChatVoice `<0.2` 依赖不受影响。
 
 ## 0.1.6 — 2026-10-09
 
