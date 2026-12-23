@@ -1130,8 +1130,8 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>└── LoginUI(
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>      title,
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>      subtitle,
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>      palette="indigo" | "forest" | "amber",
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>      layout="card" | "split",
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>      palette="indigo" | "forest" | "amber" | "sky" | "rose",
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>      layout="card" | "split" | "cover",
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>      appearance="system" | "light" | "dark",
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>      guest_url=None,
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>      guest_label="Continue as guest",  # explicit localization override
@@ -1140,7 +1140,11 @@
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>      stylesheet_url=None,
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>      renderer=None,
 <a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>      script_url=None,
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    )
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>      scene="plain" | "aurora" | "waves" | "orbit" | "grid" | "tiles",
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>      eyebrow="欢迎回来",
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>      highlights=(),
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>      logo_url=None,
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    )
 </code></pre></div>
 <p>Host templates in <code>template_dirs</code> take precedence over packaged templates. A host template can extend <code>chatlogin/login.html</code> and override one block, replace the whole page, or a callable renderer can return HTML directly.</p>
 <h2 id="minimal-host-backend">Minimal Host Backend<a class="headerlink" href="#minimal-host-backend" title="Permanent link">&para;</a></h2>

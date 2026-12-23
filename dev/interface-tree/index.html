@@ -1130,8 +1130,8 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>└── LoginUI(
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>      title,
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>      subtitle,
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>      palette="indigo" | "forest" | "amber",
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>      layout="card" | "split",
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>      palette="indigo" | "forest" | "amber" | "sky" | "rose",
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>      layout="card" | "split" | "cover",
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>      appearance="system" | "light" | "dark",
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>      guest_url=None,
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>      guest_label="以访客身份继续",
@@ -1140,7 +1140,11 @@
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>      stylesheet_url=None,
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>      renderer=None,
 <a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>      script_url=None,
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    )
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>      scene="plain" | "aurora" | "waves" | "orbit" | "grid" | "tiles",
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>      eyebrow="欢迎回来",
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>      highlights=(),
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>      logo_url=None,
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    )
 </code></pre></div>
 <p>宿主模板放在 <code>template_dirs</code> 中并优先于包内模板。可以 <code>{% extends "chatlogin/login.html" %}</code> 覆盖单个 block，也可以提供整页模板，或传入直接返回 HTML 的 renderer。</p>
 <h2 id="_3">最小后端接入<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
