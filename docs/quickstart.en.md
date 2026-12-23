@@ -14,7 +14,7 @@ For discovery and host-page navigation, start with [New Service Onboarding](serv
 
 ## Managed Users Quick Start (0.2.0)
 
-When a new application needs its own account directory, explicitly require `ChatLogin>=0.2.0,<0.3.0`. A trusted operator first makes `APP_BOOTSTRAP_CREDENTIAL` available in a protected environment, then passes its variable name to bootstrap; never put the credential value on the command line:
+When a new application needs its own account directory, explicitly require `ChatLogin>=0.2.0,<0.4.0`. A trusted operator first makes `APP_BOOTSTRAP_CREDENTIAL` available in a protected environment, then passes its variable name to bootstrap; never put the credential value on the command line:
 
 ```bash
 chatlogin users bootstrap operator --instance my-site --password-env APP_BOOTSTRAP_CREDENTIAL

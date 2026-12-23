@@ -8,7 +8,7 @@
 
 ## CLI Package Standard
 
-- Use `chatstyle>=0.2.0,<0.3.0` and `chatenv>=0.2.11,<0.3.0` as the ChatArch CLI runtime baseline.
+- Use `chatstyle>=0.2.0,<0.4.0` and `chatenv>=0.2.11,<0.3.0` as the ChatArch CLI runtime baseline.
 - Root Click commands should set the real command name explicitly, expose `--version`, and use ChatStyle `add_tree_option()` for `--tree` and `--tree-brief`.
 - `--tree` must render the registered Click command surface with signatures; `--tree-brief` must omit signatures while preserving command nodes and descriptions.
 - Keep CLI code thin. Move package capabilities into importable Python APIs and cover them with code tests.

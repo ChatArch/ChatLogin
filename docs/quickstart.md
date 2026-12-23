@@ -14,7 +14,7 @@
 
 ## 托管用户快速开始（0.2.0）
 
-新应用需要自管账户时，显式依赖 `ChatLogin>=0.2.0,<0.3.0`。先由可信操作员在安全环境中提供 `APP_BOOTSTRAP_CREDENTIAL`，再把环境变量名交给 bootstrap；不要把凭据值写入命令行：
+新应用需要自管账户时，显式依赖 `ChatLogin>=0.2.0,<0.4.0`。先由可信操作员在安全环境中提供 `APP_BOOTSTRAP_CREDENTIAL`，再把环境变量名交给 bootstrap；不要把凭据值写入命令行：
 
 ```bash
 chatlogin users bootstrap operator --instance my-site --password-env APP_BOOTSTRAP_CREDENTIAL
