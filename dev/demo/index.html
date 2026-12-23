@@ -992,7 +992,7 @@
 </tbody>
 </table>
 <p>四种模式各自使用 cookie 名与 session namespace。登录成功后的工作区显示安全身份、宿主拥有的合成记录、真实数据归属校验，以及受保护读取、CSRF检查与退出操作。页面与日志不展示 session token、cookie、密码 hash 或 CSRF 值。CSRF 只在同源 session/login JSON 中返回给浏览器以执行安全写操作；会话 token 只通过 HttpOnly Cookie 交付。</p>
-<p>模板游乐场在 <code>/templates</code>，预览由实际 <code>LoginUI.render()</code> 生成。它只接受五个色板、三个布局、六种画面、<code>light</code>/<code>dark</code>/<code>system</code> 与 guest 开关，并生成可复制的精确 Python 配置；不接受任意 HTML 或文件路径。</p>
+<p>模板游乐场在 <code>/templates</code>，预览由实际 <code>LoginUI.render()</code> 生成。它只接受九种风格、经典款的三个色板与两个布局、<code>light</code>/<code>dark</code>/<code>system</code> 与 guest 开关，并生成可复制的精确 Python 配置；不接受任意 HTML 或文件路径。</p>
 <p>健康与版本读回：</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>GET /health   -&gt; {"status":"ok","version":"&lt;installed-version&gt;"}
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>GET /version  -&gt; {"version":"&lt;installed-version&gt;"}
