@@ -7,6 +7,7 @@ import inspect
 from dataclasses import dataclass
 from importlib import resources
 from ipaddress import IPv6Address
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -18,6 +19,7 @@ from .credentials import AsyncCredentialBackend, CredentialBackend, valid_creden
 from .identity import AccessDenied, Principal, Role, require_role
 from .security import LoginRateLimiter, require_csrf, safe_next
 from .sessions import SessionManager, StoreFull
+from .themes import LoginTheme, LoginThemeLoader, coerce_theme_loader
 from .ui import STYLES, LoginUI
 
 _COOKIE_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$")
@@ -72,6 +74,7 @@ class FastAPIAuth:
         origin: str,
         prefix: str = "/auth",
         ui: LoginUI | None = None,
+        theme: LoginTheme | LoginThemeLoader | str | Path | None = None,
         allow_native: bool = False,
         limiter: LoginRateLimiter | None = None,
         cookie: CookieSettings | None = None,
@@ -81,11 +84,15 @@ class FastAPIAuth:
             raise ValueError("allow_native must be a boolean")
         if cookie is not None and not isinstance(cookie, CookieSettings):
             raise ValueError("cookie must be CookieSettings")
+        if theme is not None and ui is None:
+            raise ValueError("theme requires a LoginUI")
         self.backend = backend
         self.sessions = sessions
         self.origin = _validated_origin(origin)
         self.host = urlsplit(self.origin).netloc.lower()
         self.ui = ui
+        resolved_theme = theme if theme is not None else (ui.theme if ui is not None else None)
+        self.theme_loader: LoginThemeLoader | None = coerce_theme_loader(resolved_theme)
         self.allow_native = allow_native
         self.limiter = limiter if limiter is not None else LoginRateLimiter()
         self.cookie = cookie or CookieSettings()
@@ -104,6 +111,8 @@ class FastAPIAuth:
         if self.ui is not None:
             self.router.add_api_route("/", self.login_page, methods=["GET"], response_class=HTMLResponse)
             self.router.add_api_route("/assets/{name}", self.asset, methods=["GET"])
+            if self.theme_loader is not None:
+                self.router.add_api_route("/theme/{name}", self.theme_asset, methods=["GET"])
 
     def _mount_prefix(self, request: Request) -> str:
         root_path = request.scope.get("root_path", "")
@@ -292,7 +301,11 @@ class FastAPIAuth:
             "assets_path": f"{prefix}/assets",
             "next": safe_next(next),
         }
-        response = HTMLResponse(self.ui.render(context))
+        effective_ui = self.ui
+        if self.theme_loader is not None:
+            loaded = self.theme_loader.current()
+            effective_ui = loaded.apply_to_ui(self.ui, theme_url_prefix=f"{prefix}/theme")
+        response = HTMLResponse(effective_ui.render(context))
         _no_store(response)
         response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'"
         return response
@@ -303,6 +316,28 @@ class FastAPIAuth:
             raise _http(status_code=404, detail="Asset not found")
         data = (resources.files("chatlogin.web") / "assets" / name).read_bytes()
         return Response(data, media_type=content_type, headers={"Cache-Control": "public, max-age=3600"})
+
+    async def theme_asset(self, request: Request, name: str) -> Response:
+        if self.theme_loader is None:
+            raise _http(status_code=404, detail="Theme asset not found")
+        try:
+            data, content_type, version = self.theme_loader.resolve_asset(name)
+        except (FileNotFoundError, ValueError):
+            raise _http(status_code=404, detail="Theme asset not found") from None
+        cache_control = (
+            "public, max-age=3600"
+            if request.query_params.get("v") == version
+            else "no-cache"
+        )
+        return Response(
+            data,
+            media_type=content_type,
+            headers={
+                "Cache-Control": cache_control,
+                "ETag": f'"{version}"',
+                "X-Content-Type-Options": "nosniff",
+            },
+        )
 
 
 def _validated_origin(origin: str, *, allow_trailing_slash: bool = True) -> str:

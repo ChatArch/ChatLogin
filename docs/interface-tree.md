@@ -132,6 +132,12 @@ GET {prefix}/assets/ui.js       # 默认页与 React 共用文案/视觉选项
 GET {prefix}/assets/account-menu.css
 ```
 
+当同时向 `FastAPIAuth` / `ManagedAuth` / `create_managed_auth`（或 `LoginUI(theme=...)`）传入外部配置主题时，额外注册：
+
+```text
+GET {prefix}/theme/{name}       # 生成的 CSP 安全 theme.css 与配置显式声明的本地图片/字体资源
+```
+
 不传 `LoginUI` 时没有页面和静态资源，适合宿主保留原前端的 headless 接入。
 
 ## UI 层
@@ -156,8 +162,24 @@ chatlogin.ui
       style="classic",
       highlights=(),
       logo_url=None,
+      eyebrow=None,
+      username_label=None,
+      password_label=None,
+      submit_label=None,
+      extra_stylesheet_urls=(),
+      theme=None,
     )
+    └── LoginUI.from_theme(source, *, home=None, reload=True, **defaults)
+
+chatlogin.themes
+├── LoginTheme.from_file(path) / .from_directory(dir) / .from_name(name, home=None) / .from_dict(data)
+├── LoginThemeLoader(source, *, reload=True, on_reload_error="keep_last" | "raise")
+├── scaffold_theme(target_dir, *, name="custom", preset="scenic" | "minimal" | "classic", fmt="json" | "toml")
+├── list_themes(*, home=None)
+└── theme_paths(name, *, home=None) / themes_root(*, home=None)
 ```
+
+外部主题（0.4.0）通过 `theme.json` 或 `theme.toml` 定义风格、文案（空 `subtitle` 或空 `eyebrow` 自动隐藏）、卡片对齐与毛玻璃效果、浅/深色背景图、品牌徽标、设计 token 以及可选 `custom.css`。`LoginThemeLoader` 监听文件修改并热重载，热重载失败默认回退至上一个有效版本；所有静态资源必须位于主题目录内且非符号链接，未在配置中声明的文件（包括 `theme.json` 本身）绝不通过 HTTP 暴露。
 
 `style` 选择整页设计，每套都有自己的构图、插画、表单样式和文案：
 

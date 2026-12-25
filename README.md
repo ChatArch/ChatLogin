@@ -66,7 +66,7 @@ chatlogin serve --host 127.0.0.1 --port 8765 --origin https://login.example.com
 
 新服务可通过 `GET {prefix}/api` 发现真实注册路由，并把 `AccountMenuUI` 齿轮/链接菜单放进宿主页；完整 factory、`/admin` 前缀、headless 与自有模板示例见[新服务接入](docs/service-onboarding.md)。这不是跨服务 SSO。
 
-需要应用内 owner/admin/user、登录页、本人资料和用户管理时，新消费者显式采用 `ChatLogin>=0.2.0,<0.4.0`，并使用 `ManagedUsers` 与 `create_managed_auth`。第一个 owner 必须由操作员执行 `chatlogin users bootstrap USERNAME --instance NAME --password-env KEY` 创建；KEY 是环境变量名，绝不把密码放进 argv。它只允许空实例首次初始化，没有迁移、`--force` 或默认生产凭据。见[托管用户指南](docs/managed-users.md)。
+需要应用内 owner/admin/user、登录页、本人资料和用户管理时，新消费者显式采用 `ChatLogin>=0.2.0,<0.5.0`，并使用 `ManagedUsers` 与 `create_managed_auth`。第一个 owner 必须由操作员执行 `chatlogin users bootstrap USERNAME --instance NAME --password-env KEY` 创建；KEY 是环境变量名，绝不把密码放进 argv。它只允许空实例首次初始化，没有迁移、`--force` 或默认生产凭据。见[托管用户指南](docs/managed-users.md)。
 
 固定账号、同步/异步回调与 ChatVoice 兼容 adapter 保持原有账户管理边界；既有 ChatVoice 消费方的 `<0.2` 依赖不受影响，主动采用 `0.2` 的新预设或 ChatVoice legacy schema 托管 facade 时才显式升级。ChatVoice legacy schema 托管集成随 ChatLogin provider `0.2.0` 提供；消费方是否采用由各自发布节奏决定，不代表任何既有 ChatVoice 消费方已经发布对应版本。
 
@@ -91,7 +91,7 @@ chatlogin serve --host 127.0.0.1 --port 8765 --origin https://login.example.com
 - 公开 `PrivateSQLite` 供依赖包复用；POSIX 上以可信 `0700` 数据目录和真实路径 `mode=rw` 连接保护主库及 SQLite sidecar，拒绝不安全的已有路径且不 chmod 历史文件。同 UID 进程属于本地文件系统信任边界；非 POSIX 不把 mode bits 误称为 ACL。
 - FastAPI adapter 默认同站 Origin/Host 校验、请求体大小限制、限流和安全 `next`。
 - `ChatLogin[web]` 声明 `starlette>=0.40,<2.0`；兼容性测试覆盖 Starlette 0.x、1.3.1 和 1.6.0，CI 门禁继续固定 0.x 与 1.3.x 线路。
-- 默认模板提供色系、布局与浅色/深色/跟随系统选项；宿主可覆盖局部或整页，也可保留原 HTML/JS 走 headless。
+- 默认模板提供色系、布局、多套整页风格与外部配置文件驱动的热重载主题（`~/.chatarch/chatlogin/themes/<name>/theme.{json,toml}` 或显式目录）；宿主可覆盖局部或整页，也可保留原 HTML/JS 走 headless。
 - Admin 不自动绕过资源 owner；业务数据授权仍由宿主决定。
 - 不提供默认生产密码、独立登录微服务、SSO/OAuth 或 MFA。托管用户预设提供实例内账户管理；固定、回调和 ChatVoice adapter 仍不提供账户管理后台。
 

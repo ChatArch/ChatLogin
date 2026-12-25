@@ -8,6 +8,7 @@ from __future__ import annotations
 import inspect
 from importlib import resources
 from ipaddress import ip_address
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from urllib.parse import quote, urlsplit
 
@@ -26,6 +27,7 @@ from .fastapi import (
 )
 from .identity import AccessDenied, Principal, Role, require_role
 from .sessions import StoreFull
+from .themes import LoginTheme, LoginThemeLoader, coerce_theme_loader
 from .ui import LoginUI
 from .user_ui import UserAdminUI, UserProfileUI
 
@@ -98,6 +100,7 @@ class ManagedAuth(FastAPIAuth):
         origin: str,
         prefix: str = "/auth",
         ui: LoginUI | None = None,
+        theme: LoginTheme | LoginThemeLoader | str | Path | None = None,
         pages: bool = True,
         admin_ui: UserAdminUI | None = None,
         profile_ui: UserProfileUI | None = None,
@@ -133,6 +136,7 @@ class ManagedAuth(FastAPIAuth):
             origin=origin,
             prefix=prefix,
             ui=login_ui if pages else None,
+            theme=theme if pages else None,
             allow_native=allow_native,
             limiter=limiter,
             cookie=_managed_cookie(origin, cookie, allow_insecure_loopback=allow_insecure_loopback, namespace=users.session_namespace),
@@ -420,6 +424,7 @@ def create_managed_auth(
     users: "ManagedUsers | None" = None,
     prefix: str = "/auth",
     ui: LoginUI | None = None,
+    theme: LoginTheme | LoginThemeLoader | str | Path | None = None,
     pages: bool = True,
     admin_ui: UserAdminUI | None = None,
     profile_ui: UserProfileUI | None = None,
@@ -445,6 +450,7 @@ def create_managed_auth(
         allow_insecure_loopback=allow_insecure_loopback,
         namespace=instance,
     )
+    resolved_theme = coerce_theme_loader(theme, home=home) if (theme is not None and pages) else None
     managed_type = _managed_users_type()
     if users is None:
         users = managed_type.for_instance(instance, home=home)
@@ -459,6 +465,7 @@ def create_managed_auth(
         origin=origin,
         prefix=prefix,
         ui=ui,
+        theme=resolved_theme,
         pages=pages,
         admin_ui=admin_ui,
         profile_ui=profile_ui,

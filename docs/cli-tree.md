@@ -12,6 +12,11 @@ chatlogin
 ├── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.
 ├── paths <INSTANCE> [--home HOME] [--json]  # Show instance runtime paths without creating files or directories.
 ├── serve [--host HOST] [--port PORT] [--origin ORIGIN] [--managed-demo]  # Serve the isolated synthetic product demonstration.
+├── theme  # Manage external config-driven login themes.
+│   ├── init <NAME> [--dir TARGET-DIR] [--home HOME] [--preset PRESET] [--format FMT] [--force] [--json]  # Scaffold a starter config-driven theme file.
+│   ├── list [--home HOME] [--json]  # List configured themes under the ChatLogin themes directory.
+│   ├── path <NAME> [--home HOME] [--json]  # Show a named theme's config paths without creating files or directories.
+│   └── validate <TARGET> [--home HOME] [--json]  # Validate a theme name, directory, or config file and its local assets.
 └── users  # Explicit managed-user lifecycle operations.
     └── bootstrap [--interactive] [USERNAME] [--instance INSTANCE] [--password-env PASSWORD-ENV] [--display-name DISPLAY-NAME] [--home HOME] [--json]  # Create the first owner in an explicitly empty managed-user instance.
 ```
@@ -49,6 +54,17 @@ Options:
 ```
 
 `--managed-demo` 是显式选择的三账号内存演示；默认 `serve` 继续运行旧四后端演示。它需要 `ManagedUsers` 与 Web 预设，并不会读取生产/home 用户库。
+
+## 外部主题配置
+
+```bash
+chatlogin theme path my-site --json
+chatlogin theme init my-site --preset scenic --format json
+chatlogin theme validate my-site --json
+chatlogin theme list --json
+```
+
+命名主题默认位于 `<ChatArch home>/chatlogin/themes/<name>/theme.{json,toml}`，也支持 `--dir` 指定任意应用自有目录。修改配置文件、替换背景图或 `custom.css` 后无需重启服务或重新发版即可热重载；`validate` 会严格检查未知键、CSS 值安全、文件名安全与目录边界。
 
 ## 托管用户首次 bootstrap
 

@@ -87,7 +87,7 @@ def private(principal=Depends(auth.current_user)):
 
 See `examples/demo_fastapi.py` for a runnable synthetic-account demo.
 
-For application-managed accounts, new consumers explicitly require `ChatLogin>=0.2.0,<0.4.0`, let an operator run `chatlogin users bootstrap` with an environment-variable name, then mount `create_managed_auth(instance=..., origin=...)`. It does not migrate old user stores or replace host `require_owner` business authorization; see [Managed Users](managed-users.md).
+For application-managed accounts, new consumers explicitly require `ChatLogin>=0.2.0,<0.5.0`, let an operator run `chatlogin users bootstrap` with an environment-variable name, then mount `create_managed_auth(instance=..., origin=...)`. It does not migrate old user stores or replace host `require_owner` business authorization; see [Managed Users](managed-users.md).
 
 ## Three Frontend Levels
 

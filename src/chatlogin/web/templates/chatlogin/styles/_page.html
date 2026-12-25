@@ -7,6 +7,7 @@
   <title>{{ title }}</title>
   <link rel="stylesheet" href="{{ assets_path }}/style-base.css">
   <link rel="stylesheet" href="{{ assets_path }}/style-{{ style }}.css">
+  {% for css_url in extra_stylesheet_urls %}<link rel="stylesheet" href="{{ css_url }}">{% endfor %}
   {% if stylesheet_url %}<link rel="stylesheet" href="{{ stylesheet_url }}">{% endif %}
   <script type="module" src="{{ assets_path }}/login.js"></script>
   {% if script_url %}<script defer src="{{ script_url }}"></script>{% endif %}

@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 
 from jinja2 import ChoiceLoader, Environment, FileSystemLoader, PackageLoader, select_autoescape
 
+from .themes import LoginTheme, LoginThemeLoader, coerce_theme_loader
+
 PALETTES = {"indigo", "forest", "amber"}
 LAYOUTS = {"card", "split"}
 APPEARANCES = {"system", "light", "dark"}
@@ -52,6 +54,12 @@ class LoginUI:
     style: str = "classic"
     highlights: Sequence[str] = field(default_factory=tuple)
     logo_url: str | None = None
+    eyebrow: str | None = None
+    username_label: str | None = None
+    password_label: str | None = None
+    submit_label: str | None = None
+    extra_stylesheet_urls: Sequence[str] = field(default_factory=tuple)
+    theme: LoginTheme | LoginThemeLoader | None = None
 
     def __post_init__(self) -> None:
         if self.palette not in PALETTES:
@@ -83,11 +91,43 @@ class LoginUI:
             value = getattr(self, name)
             if value is not None:
                 _local_url(value, name)
+        if isinstance(self.extra_stylesheet_urls, str) or not isinstance(self.extra_stylesheet_urls, Sequence):
+            raise TypeError("extra_stylesheet_urls must be a sequence of local URLs")
+        for css_url in self.extra_stylesheet_urls:
+            _local_url(css_url, "extra_stylesheet_urls")
+        object.__setattr__(self, "extra_stylesheet_urls", tuple(self.extra_stylesheet_urls))
         for name in ("title", "subtitle", "guest_label"):
             if not isinstance(getattr(self, name), str):
                 raise TypeError(f"{name} must be a string")
+        for name in ("eyebrow", "username_label", "password_label", "submit_label"):
+            value = getattr(self, name)
+            if value is not None and not isinstance(value, str):
+                raise TypeError(f"{name} must be a string or None")
+        if self.theme is not None and not isinstance(self.theme, (LoginTheme, LoginThemeLoader)):
+            raise TypeError("theme must be a LoginTheme or LoginThemeLoader")
+
+    @classmethod
+    def from_theme(
+        cls,
+        source: LoginTheme | LoginThemeLoader | str | Path,
+        *,
+        home: str | Path | None = None,
+        reload: bool = True,
+        **defaults: object,
+    ) -> LoginUI:
+        """Create a LoginUI attached to a config-driven theme loader."""
+        loader = coerce_theme_loader(source, home=home, reload=reload)
+        return cls(theme=loader, **defaults)
 
     def render(self, context: Mapping[str, object]) -> str:
+        if self.theme is not None:
+            loaded = self.theme.current() if isinstance(self.theme, LoginThemeLoader) else None
+            resolved = (
+                loaded.apply_to_ui(self)
+                if loaded is not None
+                else self.theme.apply_to_ui(self)
+            )
+            return resolved.render(context)
         data = dict(context)
         data.update({
             "title": self.title,
@@ -96,12 +136,17 @@ class LoginUI:
             "layout": self.layout,
             "appearance": self.appearance,
             "stylesheet_url": self.stylesheet_url,
+            "extra_stylesheet_urls": self.extra_stylesheet_urls,
             "script_url": self.script_url,
             "guest_url": self.guest_url,
             "guest_label": self.guest_label,
             "style": self.style,
             "highlights": self.highlights,
             "logo_url": self.logo_url,
+            "eyebrow": self.eyebrow,
+            "username_label": self.username_label,
+            "password_label": self.password_label,
+            "submit_label": self.submit_label,
         })
         if self.renderer is not None:
             html = self.renderer(data)
