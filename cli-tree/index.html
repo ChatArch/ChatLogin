@@ -735,6 +735,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      外部主题配置
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bootstrap" class="md-nav__link">
     <span class="md-ellipsis">
       托管用户首次 bootstrap
@@ -744,7 +753,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       验证命令
     </span>
@@ -868,6 +877,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      外部主题配置
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bootstrap" class="md-nav__link">
     <span class="md-ellipsis">
       托管用户首次 bootstrap
@@ -877,7 +895,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       验证命令
     </span>
@@ -919,8 +937,13 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── paths &lt;INSTANCE&gt; [--home HOME] [--json]  # Show instance runtime paths without creating files or directories.
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── serve [--host HOST] [--port PORT] [--origin ORIGIN] [--managed-demo]  # Serve the isolated synthetic product demonstration.
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>└── users  # Explicit managed-user lifecycle operations.
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    └── bootstrap [--interactive] [USERNAME] [--instance INSTANCE] [--password-env PASSWORD-ENV] [--display-name DISPLAY-NAME] [--home HOME] [--json]  # Create the first owner in an explicitly empty managed-user instance.
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── theme  # Manage external config-driven login themes.
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── init &lt;NAME&gt; [--dir TARGET-DIR] [--home HOME] [--preset PRESET] [--format FMT] [--force] [--json]  # Scaffold a starter config-driven theme file.
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   ├── list [--home HOME] [--json]  # List configured themes under the ChatLogin themes directory.
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   ├── path &lt;NAME&gt; [--home HOME] [--json]  # Show a named theme's config paths without creating files or directories.
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   └── validate &lt;TARGET&gt; [--home HOME] [--json]  # Validate a theme name, directory, or config file and its local assets.
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>└── users  # Explicit managed-user lifecycle operations.
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    └── bootstrap [--interactive] [USERNAME] [--instance INSTANCE] [--password-env PASSWORD-ENV] [--display-name DISPLAY-NAME] [--home HOME] [--json]  # Create the first owner in an explicitly empty managed-user instance.
 </code></pre></div>
 <h2 id="_2">路径检查<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>chatlogin<span class="w"> </span>paths<span class="w"> </span>my-site<span class="w"> </span>--json
@@ -945,19 +968,26 @@
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  --help                Show this message and exit.
 </code></pre></div>
 <p><code>--managed-demo</code> 是显式选择的三账号内存演示；默认 <code>serve</code> 继续运行旧四后端演示。它需要 <code>ManagedUsers</code> 与 Web 预设，并不会读取生产/home 用户库。</p>
+<h2 id="_4">外部主题配置<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>chatlogin<span class="w"> </span>theme<span class="w"> </span>path<span class="w"> </span>my-site<span class="w"> </span>--json
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>chatlogin<span class="w"> </span>theme<span class="w"> </span>init<span class="w"> </span>my-site<span class="w"> </span>--preset<span class="w"> </span>scenic<span class="w"> </span>--format<span class="w"> </span>json
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>chatlogin<span class="w"> </span>theme<span class="w"> </span>validate<span class="w"> </span>my-site<span class="w"> </span>--json
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>chatlogin<span class="w"> </span>theme<span class="w"> </span>list<span class="w"> </span>--json
+</code></pre></div>
+<p>命名主题默认位于 <code>&lt;ChatArch home&gt;/chatlogin/themes/&lt;name&gt;/theme.{json,toml}</code>，也支持 <code>--dir</code> 指定任意应用自有目录。修改配置文件、替换背景图或 <code>custom.css</code> 后无需重启服务或重新发版即可热重载；<code>validate</code> 会严格检查未知键、CSS 值安全、文件名安全与目录边界。</p>
 <h2 id="bootstrap">托管用户首次 bootstrap<a class="headerlink" href="#bootstrap" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># APP_BOOTSTRAP_CREDENTIAL 是受控环境中的变量名，不是命令行密码值。</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>chatlogin<span class="w"> </span>users<span class="w"> </span>bootstrap<span class="w"> </span>operator<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--instance<span class="w"> </span>my-site<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>--password-env<span class="w"> </span>APP_BOOTSTRAP_CREDENTIAL<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>--display-name<span class="w"> </span><span class="s2">"Operator"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span>--json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># APP_BOOTSTRAP_CREDENTIAL 是受控环境中的变量名，不是命令行密码值。</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>chatlogin<span class="w"> </span>users<span class="w"> </span>bootstrap<span class="w"> </span>operator<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>--instance<span class="w"> </span>my-site<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>--password-env<span class="w"> </span>APP_BOOTSTRAP_CREDENTIAL<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span>--display-name<span class="w"> </span><span class="s2">"Operator"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span>--json
 </code></pre></div>
 <p>该命令只有一个目的：在明确为空的实例中创建第一个 owner。普通参数可用 ChatStyle 的 <code>-i/--interactive</code> 提示或 <code>-I/--no-interactive</code> 快速失败；无论哪种方式都不会输入原始密码或自动确认创建。它在写入前尽可能验证路径、实例和环境变量；重复初始化或不安全状态失败时非零退出，且没有 <code>--force</code>、chmod 修复。成功输出只含安全用户记录。后续账户管理通过 Web/API 完成，见<a href="../managed-users/">托管用户</a>。</p>
-<h2 id="_4">验证命令<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>chatlogin<span class="w"> </span>--version
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>chatlogin<span class="w"> </span>--tree
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>chatlogin<span class="w"> </span>--tree-brief
+<h2 id="_5">验证命令<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>chatlogin<span class="w"> </span>--version
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>chatlogin<span class="w"> </span>--tree
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>chatlogin<span class="w"> </span>--tree-brief
 </code></pre></div>
 <p>本页的完整树来自 <code>chatlogin --tree</code> 实际读回，简明树来自 <code>chatlogin --tree-brief</code>；新增命令时同步更新测试和本页。网页接入见 <a href="../integration/">接入与安全</a>。</p>
 
