@@ -12,6 +12,11 @@ chatlogin
 ├── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.
 ├── paths <INSTANCE> [--home HOME] [--json]  # Show instance runtime paths without creating files or directories.
 ├── serve [--host HOST] [--port PORT] [--origin ORIGIN] [--managed-demo]  # Serve the isolated synthetic product demonstration.
+├── theme  # Manage external config-driven login themes.
+│   ├── init <NAME> [--dir TARGET-DIR] [--home HOME] [--preset PRESET] [--format FMT] [--force] [--json]  # Scaffold a starter config-driven theme file.
+│   ├── list [--home HOME] [--json]  # List configured themes under the ChatLogin themes directory.
+│   ├── path <NAME> [--home HOME] [--json]  # Show a named theme's config paths without creating files or directories.
+│   └── validate <TARGET> [--home HOME] [--json]  # Validate a theme name, directory, or config file and its local assets.
 └── users  # Explicit managed-user lifecycle operations.
     └── bootstrap [--interactive] [USERNAME] [--instance INSTANCE] [--password-env PASSWORD-ENV] [--display-name DISPLAY-NAME] [--home HOME] [--json]  # Create the first owner in an explicitly empty managed-user instance.
 ```
@@ -49,6 +54,17 @@ Options:
 ```
 
 `--managed-demo` explicitly selects the three-account in-memory demo; default `serve` continues to run the legacy four-backend demo. It requires the managed Core/Web preset and never reads a production/home user store.
+
+## External Theme Configuration
+
+```bash
+chatlogin theme path my-site --json
+chatlogin theme init my-site --preset scenic --format json
+chatlogin theme validate my-site --json
+chatlogin theme list --json
+```
+
+Named themes live under `<ChatArch home>/chatlogin/themes/<name>/theme.{json,toml}`, and `--dir` can target any application-owned directory. Editing theme configs, wallpapers, or `custom.css` hot-reloads on the next page request without restarting the server or releasing a new package. `validate` checks unknown keys, CSS safety, filenames, and directory containment.
 
 ## First Managed-User Bootstrap
 

@@ -132,6 +132,12 @@ GET {prefix}/assets/ui.js       # shared copy and visual options
 GET {prefix}/assets/account-menu.css
 ```
 
+When a config-driven theme is also provided to `FastAPIAuth` / `ManagedAuth` / `create_managed_auth` (or via `LoginUI(theme=...)`), one additional route is registered:
+
+```text
+GET {prefix}/theme/{name}       # generated CSP-safe theme.css plus declared local image/font assets
+```
+
 Without `LoginUI`, no page or asset route is registered. This is the headless mode for hosts that keep their own HTML and JavaScript.
 
 ## UI Layer
@@ -156,8 +162,24 @@ chatlogin.ui
       style="classic",
       highlights=(),
       logo_url=None,
+      eyebrow=None,
+      username_label=None,
+      password_label=None,
+      submit_label=None,
+      extra_stylesheet_urls=(),
+      theme=None,
     )
+    └── LoginUI.from_theme(source, *, home=None, reload=True, **defaults)
+
+chatlogin.themes
+├── LoginTheme.from_file(path) / .from_directory(dir) / .from_name(name, home=None) / .from_dict(data)
+├── LoginThemeLoader(source, *, reload=True, on_reload_error="keep_last" | "raise")
+├── scaffold_theme(target_dir, *, name="custom", preset="scenic" | "minimal" | "classic", fmt="json" | "toml")
+├── list_themes(*, home=None)
+└── theme_paths(name, *, home=None) / themes_root(*, home=None)
 ```
+
+External themes (0.4.0) load `theme.json` or `theme.toml` to customize style, copy (empty `subtitle` or `eyebrow` hides those elements), card alignment and frosted glass, light/dark background images, emblem/logo, design tokens, and optional `custom.css`. `LoginThemeLoader` hot-reloads on file edits and keeps the last known good theme by default on reload errors; only explicitly declared non-symlink files inside the theme directory are served over HTTP (`theme.json`/`theme.toml` are never exposed).
 
 `style` selects a whole page design. Each has its own composition, art, form and wording:
 

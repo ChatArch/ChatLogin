@@ -10,7 +10,8 @@ import re
 from chatstyle import CommandField, CommandSchema, add_interactive_option, add_tree_option, resolve_command_inputs
 
 from chatlogin import __version__
-from chatlogin.paths import state_paths
+from chatlogin.paths import state_paths, theme_paths, themes_root
+from chatlogin.themes import coerce_theme_loader, list_themes, scaffold_theme
 
 
 @click.group(name="chatlogin", invoke_without_command=True, no_args_is_help=True)
@@ -150,6 +151,126 @@ def _loopback_origin(host: str, port: int) -> str:
             raise click.ClickException("--origin is required unless --host is an explicit loopback address")
         authority = f"[{host}]" if address.version == 6 else host
     return f"http://{authority}:{port}"
+
+
+@main.group("theme")
+def theme_group() -> None:
+    """Manage external config-driven login themes."""
+
+
+@theme_group.command("path")
+@click.argument("name")
+@click.option("--home", type=click.Path(path_type=str), help="Explicit ChatArch home (overrides ChatEnv default).")
+@click.option("--json", "as_json", is_flag=True, help="Print theme paths as JSON.")
+def theme_path_command(name: str, home: str | None, as_json: bool) -> None:
+    """Show a named theme's config paths without creating files or directories."""
+    try:
+        paths = theme_paths(name, home=home)
+    except (ValueError, TypeError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    values = {
+        "directory": str(paths.directory),
+        "json_file": str(paths.json_file),
+        "toml_file": str(paths.toml_file),
+    }
+    if as_json:
+        click.echo(json.dumps(values, ensure_ascii=False))
+    else:
+        for key, value in values.items():
+            click.echo(f"{key}: {value}")
+
+
+@theme_group.command("list")
+@click.option("--home", type=click.Path(path_type=str), help="Explicit ChatArch home (overrides ChatEnv default).")
+@click.option("--json", "as_json", is_flag=True, help="Print discovered themes as JSON.")
+def theme_list_command(home: str | None, as_json: bool) -> None:
+    """List configured themes under the ChatLogin themes directory."""
+    try:
+        root = themes_root(home=home)
+        items = list_themes(home=home)
+    except (ValueError, TypeError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    if as_json:
+        click.echo(json.dumps({"root": str(root), "themes": items}, ensure_ascii=False))
+        return
+    if not items:
+        click.echo(f"No themes configured in {root}")
+        return
+    for item in items:
+        status = item.get("style", "ok") if item.get("valid") else f"invalid: {item.get('error', '')}"
+        click.echo(f"{item['name']}: {item['config']} ({status})")
+
+
+@theme_group.command("init")
+@click.argument("name")
+@click.option("--dir", "target_dir", type=click.Path(path_type=str), help="Explicit directory for the theme config.")
+@click.option("--home", type=click.Path(path_type=str), help="Explicit ChatArch home (overrides ChatEnv default).")
+@click.option(
+    "--preset",
+    type=click.Choice(["scenic", "minimal", "classic"]),
+    default="scenic",
+    show_default=True,
+    help="Starter theme preset.",
+)
+@click.option(
+    "--format",
+    "fmt",
+    type=click.Choice(["json", "toml"]),
+    default="json",
+    show_default=True,
+    help="Config file format.",
+)
+@click.option("--force", is_flag=True, help="Overwrite an existing theme config file.")
+@click.option("--json", "as_json", is_flag=True, help="Print created config metadata as JSON.")
+def theme_init_command(
+    name: str,
+    target_dir: str | None,
+    home: str | None,
+    preset: str,
+    fmt: str,
+    force: bool,
+    as_json: bool,
+) -> None:
+    """Scaffold a starter config-driven theme file."""
+    try:
+        directory = target_dir if target_dir is not None else theme_paths(name, home=home).directory
+        config_path = scaffold_theme(directory, name=name, preset=preset, fmt=fmt, force=force)
+    except (ValueError, TypeError, FileExistsError, OSError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    payload = {"name": name, "preset": preset, "config": str(config_path), "directory": str(config_path.parent)}
+    if as_json:
+        click.echo(json.dumps(payload, ensure_ascii=False))
+    else:
+        click.echo(f"Initialized theme '{name}' ({preset}): {config_path}")
+
+
+@theme_group.command("validate")
+@click.argument("target")
+@click.option("--home", type=click.Path(path_type=str), help="Explicit ChatArch home (overrides ChatEnv default).")
+@click.option("--json", "as_json", is_flag=True, help="Print validated theme summary as JSON.")
+def theme_validate_command(target: str, home: str | None, as_json: bool) -> None:
+    """Validate a theme name, directory, or config file and its local assets."""
+    try:
+        loader = coerce_theme_loader(target, home=home, reload=False)
+        assert loader is not None
+        loaded = loader.current()
+    except (ValueError, TypeError, FileNotFoundError, RuntimeError, OSError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    summary = {
+        "valid": True,
+        "name": loaded.theme.name,
+        "style": loaded.theme.style or "classic",
+        "version": loaded.version,
+        "config": str(loaded.theme.source_file) if loaded.theme.source_file else "",
+        "assets": sorted(loaded.theme.declared_assets),
+    }
+    if as_json:
+        click.echo(json.dumps(summary, ensure_ascii=False))
+    else:
+        click.echo(
+            f"Valid theme '{summary['name']}' (style={summary['style']}, version={summary['version']}, "
+            f"assets={len(summary['assets'])})"
+        )
 
 
 @main.command("serve")

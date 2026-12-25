@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
   <link rel="stylesheet" href="{{ assets_path }}/login.css">
+  {% for css_url in extra_stylesheet_urls %}<link rel="stylesheet" href="{{ css_url }}">{% endfor %}
   {% if stylesheet_url %}<link rel="stylesheet" href="{{ stylesheet_url }}">{% endif %}
   <script type="module" src="{{ assets_path }}/login.js"></script>
   {% if script_url %}<script defer src="{{ script_url }}"></script>{% endif %}
@@ -14,9 +15,10 @@
     <section class="chatlogin__panel">
       <div class="chatlogin__branding">
         {% block branding %}
-        <p class="chatlogin__eyebrow">欢迎回来</p>
+        {% if logo_url %}<img class="logo chatlogin__logo" src="{{ logo_url }}" alt="">{% endif %}
+        {% set eyebrow_text = '欢迎回来' if eyebrow is none else eyebrow %}{% if eyebrow_text %}<p class="chatlogin__eyebrow">{{ eyebrow_text }}</p>{% endif %}
         <h1>{{ title }}</h1>
-        <p class="chatlogin__subtitle">{{ subtitle }}</p>
+        {% if subtitle %}<p class="chatlogin__subtitle">{{ subtitle }}</p>{% endif %}
         {% endblock %}
       </div>
       <div class="chatlogin__form-panel">
@@ -24,14 +26,14 @@
         <form class="chatlogin__form" method="post" action="{{ login_url }}">
           <input type="hidden" name="next" value="{{ next }}">
           <label>
-            <span>账号</span>
+            <span>{{ username_label or '账号' }}</span>
             <input name="username" autocomplete="username" required maxlength="256">
           </label>
           <label>
-            <span>密码</span>
+            <span>{{ password_label or '密码' }}</span>
             <input name="password" type="password" autocomplete="current-password" required maxlength="1024">
           </label>
-          <button type="submit">登录</button>
+          <button type="submit">{{ submit_label or '登录' }}</button>
           <p class="chatlogin__status" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
         <noscript><p>请启用 JavaScript 后登录。</p></noscript>

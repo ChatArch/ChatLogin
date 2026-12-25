@@ -1,5 +1,12 @@
 # 更新日志
 
+## 0.4.0 — 2026-12-25
+
+- 新增外部配置文件驱动、支持热重载且严格遵循 CSP 的登录主题体系（`chatlogin.themes`：`LoginTheme`、`LoginThemeLoader`、`scaffold_theme`、`list_themes`，以及只读路径解析 `theme_paths` / `themes_root`）：支持 `theme.json` 与 `theme.toml`，可在不重启服务、不重新发版的前提下动态调整文案、布局对齐、毛玻璃卡片、浅/深色背景图、品牌徽标、设计 token 与可选 `custom.css`。
+- `LoginUI` 新增 `eyebrow`、`username_label`、`password_label`、`submit_label`、`extra_stylesheet_urls`、`theme` 与 `LoginUI.from_theme(...)`；空 `subtitle` 或空 `eyebrow` 自动隐藏对应段落。
+- `FastAPIAuth` 与 `ManagedAuth` / `create_managed_auth` 新增可选 `theme=...` 参数：启用时自动挂载 `GET {prefix}/theme/{name}`，仅提供生成的 `theme.css` 与配置显式声明且位于主题目录内的静态资源（带内容哈希缓存破坏、防目录穿越与防符号链接逃逸）；不传 `theme` 时保持原有路由与契约完全不变。
+- 新增薄 CLI 命令组 `chatlogin theme {path,list,init,validate}`，不引入可选 Web/模板依赖。
+
 ## 0.3.0 — 2026-12-22
 
 - `LoginUI(style=...)` 新增八套整页登录设计：`town`、`feed`、`mascot`、`poster`、`night`、`notebook`、`minimal`、`terminal`；默认仍是 `classic`，页面不变。新增 `highlights` 与同源 `logo_url`。

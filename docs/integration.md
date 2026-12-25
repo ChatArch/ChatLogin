@@ -19,7 +19,7 @@ Headless 不等于另起认证微服务。可以在同一个 FastAPI 进程挂�
 
 ## 托管用户预设（0.2.0）
 
-新消费者可声明 `ChatLogin>=0.2.0,<0.4.0`，使用 `ManagedUsers.for_instance(...)` 或由 `create_managed_auth(instance=..., origin=...)` 创建的服务。先用 `chatlogin users bootstrap USERNAME --instance NAME --password-env KEY` 创建空实例的第一个 owner；KEY 是环境变量名。默认 `/auth` 挂载登录、`/users`、`/profile` 与受保护用户 API，保留 Host/Origin、session、CSRF 和角色检查。
+新消费者可声明 `ChatLogin>=0.2.0,<0.5.0`，使用 `ManagedUsers.for_instance(...)` 或由 `create_managed_auth(instance=..., origin=...)` 创建的服务。先用 `chatlogin users bootstrap USERNAME --instance NAME --password-env KEY` 创建空实例的第一个 owner；KEY 是环境变量名。默认 `/auth` 挂载登录、`/users`、`/profile` 与受保护用户 API，保留 Host/Origin、session、CSRF 和角色检查。
 
 这是应用账户目录预设，不自动迁移旧账户库，也不把 owner/admin 变成业务资源绕过。固定账号、回调与 ChatVoice adapter 继续由宿主管理账户，既有 ChatVoice `<0.2` 消费方不因本预设改变。角色矩阵、owner 交接、模板/renderer/headless 和独立演示见[托管用户](managed-users.md)。
 

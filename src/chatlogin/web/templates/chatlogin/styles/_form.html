@@ -1,9 +1,12 @@
 {% macro login_form(user='账号', password='密码', button='登录', user_hint='', password_hint='') %}
+{% set user_text = username_label if username_label else user %}
+{% set password_text = password_label if password_label else password %}
+{% set button_text = submit_label if submit_label else button %}
 <form class="form chatlogin__form" method="post" action="{{ login_url }}">
   <input type="hidden" name="next" value="{{ next }}">
-  <label><span>{{ user }}</span><input name="username" autocomplete="username" required maxlength="256" placeholder="{{ user_hint }}"></label>
-  <label><span>{{ password }}</span><input name="password" type="password" autocomplete="current-password" required maxlength="1024" placeholder="{{ password_hint }}"></label>
-  <button type="submit">{{ button }}</button>
+  <label><span>{{ user_text }}</span><input name="username" autocomplete="username" required maxlength="256" placeholder="{{ user_hint }}"></label>
+  <label><span>{{ password_text }}</span><input name="password" type="password" autocomplete="current-password" required maxlength="1024" placeholder="{{ password_hint }}"></label>
+  <button type="submit">{{ button_text }}</button>
   <p class="status chatlogin__status" role="status" aria-live="polite" aria-atomic="true"></p>
 </form>
 <noscript><p>请启用 JavaScript 后登录。</p></noscript>
