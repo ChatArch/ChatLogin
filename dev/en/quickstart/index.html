@@ -936,7 +936,7 @@
 </ul>
 </div>
 <h2 id="managed-users-quick-start-020">Managed Users Quick Start (0.2.0)<a class="headerlink" href="#managed-users-quick-start-020" title="Permanent link">&para;</a></h2>
-<p>When a new application needs its own account directory, explicitly require <code>ChatLogin&gt;=0.2.0,&lt;0.4.0</code>. A trusted operator first makes <code>APP_BOOTSTRAP_CREDENTIAL</code> available in a protected environment, then passes its variable name to bootstrap; never put the credential value on the command line:</p>
+<p>When a new application needs its own account directory, explicitly require <code>ChatLogin&gt;=0.2.0,&lt;0.5.0</code>. A trusted operator first makes <code>APP_BOOTSTRAP_CREDENTIAL</code> available in a protected environment, then passes its variable name to bootstrap; never put the credential value on the command line:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>chatlogin<span class="w"> </span>users<span class="w"> </span>bootstrap<span class="w"> </span>operator<span class="w"> </span>--instance<span class="w"> </span>my-site<span class="w"> </span>--password-env<span class="w"> </span>APP_BOOTSTRAP_CREDENTIAL
 </code></pre></div>
 <p>Then mount <code>create_managed_auth(instance="my-site", origin=...)</code> for the default login, user-management, and profile pages. The full role matrix, template/headless choices, owner transfer, and session invalidation are in <a href="../managed-users/">Managed Users</a>. This route does not migrate an existing account store; fixed accounts, callbacks, and the ChatVoice adapter continue unchanged.</p>

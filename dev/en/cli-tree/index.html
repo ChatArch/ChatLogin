@@ -735,6 +735,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#external-theme-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      External Theme Configuration
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#first-managed-user-bootstrap" class="md-nav__link">
     <span class="md-ellipsis">
       First Managed-User Bootstrap
@@ -868,6 +877,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#external-theme-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      External Theme Configuration
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#first-managed-user-bootstrap" class="md-nav__link">
     <span class="md-ellipsis">
       First Managed-User Bootstrap
@@ -919,8 +937,13 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── paths &lt;INSTANCE&gt; [--home HOME] [--json]  # Show instance runtime paths without creating files or directories.
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── serve [--host HOST] [--port PORT] [--origin ORIGIN] [--managed-demo]  # Serve the isolated synthetic product demonstration.
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>└── users  # Explicit managed-user lifecycle operations.
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    └── bootstrap [--interactive] [USERNAME] [--instance INSTANCE] [--password-env PASSWORD-ENV] [--display-name DISPLAY-NAME] [--home HOME] [--json]  # Create the first owner in an explicitly empty managed-user instance.
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── theme  # Manage external config-driven login themes.
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── init &lt;NAME&gt; [--dir TARGET-DIR] [--home HOME] [--preset PRESET] [--format FMT] [--force] [--json]  # Scaffold a starter config-driven theme file.
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   ├── list [--home HOME] [--json]  # List configured themes under the ChatLogin themes directory.
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   ├── path &lt;NAME&gt; [--home HOME] [--json]  # Show a named theme's config paths without creating files or directories.
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   └── validate &lt;TARGET&gt; [--home HOME] [--json]  # Validate a theme name, directory, or config file and its local assets.
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>└── users  # Explicit managed-user lifecycle operations.
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    └── bootstrap [--interactive] [USERNAME] [--instance INSTANCE] [--password-env PASSWORD-ENV] [--display-name DISPLAY-NAME] [--home HOME] [--json]  # Create the first owner in an explicitly empty managed-user instance.
 </code></pre></div>
 <h2 id="path-inspection">Path Inspection<a class="headerlink" href="#path-inspection" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>chatlogin<span class="w"> </span>paths<span class="w"> </span>my-site<span class="w"> </span>--json
@@ -945,19 +968,26 @@
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  --help                Show this message and exit.
 </code></pre></div>
 <p><code>--managed-demo</code> explicitly selects the three-account in-memory demo; default <code>serve</code> continues to run the legacy four-backend demo. It requires the managed Core/Web preset and never reads a production/home user store.</p>
+<h2 id="external-theme-configuration">External Theme Configuration<a class="headerlink" href="#external-theme-configuration" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>chatlogin<span class="w"> </span>theme<span class="w"> </span>path<span class="w"> </span>my-site<span class="w"> </span>--json
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>chatlogin<span class="w"> </span>theme<span class="w"> </span>init<span class="w"> </span>my-site<span class="w"> </span>--preset<span class="w"> </span>scenic<span class="w"> </span>--format<span class="w"> </span>json
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>chatlogin<span class="w"> </span>theme<span class="w"> </span>validate<span class="w"> </span>my-site<span class="w"> </span>--json
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>chatlogin<span class="w"> </span>theme<span class="w"> </span>list<span class="w"> </span>--json
+</code></pre></div>
+<p>Named themes live under <code>&lt;ChatArch home&gt;/chatlogin/themes/&lt;name&gt;/theme.{json,toml}</code>, and <code>--dir</code> can target any application-owned directory. Editing theme configs, wallpapers, or <code>custom.css</code> hot-reloads on the next page request without restarting the server or releasing a new package. <code>validate</code> checks unknown keys, CSS safety, filenames, and directory containment.</p>
 <h2 id="first-managed-user-bootstrap">First Managed-User Bootstrap<a class="headerlink" href="#first-managed-user-bootstrap" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># APP_BOOTSTRAP_CREDENTIAL is a variable name in a controlled environment, not a password value on the command line.</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>chatlogin<span class="w"> </span>users<span class="w"> </span>bootstrap<span class="w"> </span>operator<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--instance<span class="w"> </span>my-site<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>--password-env<span class="w"> </span>APP_BOOTSTRAP_CREDENTIAL<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>--display-name<span class="w"> </span><span class="s2">"Operator"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span>--json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># APP_BOOTSTRAP_CREDENTIAL is a variable name in a controlled environment, not a password value on the command line.</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>chatlogin<span class="w"> </span>users<span class="w"> </span>bootstrap<span class="w"> </span>operator<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>--instance<span class="w"> </span>my-site<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>--password-env<span class="w"> </span>APP_BOOTSTRAP_CREDENTIAL<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span>--display-name<span class="w"> </span><span class="s2">"Operator"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span>--json
 </code></pre></div>
 <p>This command has one purpose: create the first owner in an explicitly empty instance. Ordinary arguments use ChatStyle <code>-i/--interactive</code> prompts or <code>-I/--no-interactive</code> fast failure; neither path accepts a raw password or automatically confirms creation. It validates path, instance, and environment-variable presence before a write where possible; repeat initialization and unsafe state fail nonzero, with no <code>--force</code> or chmod repair. Success emits only the safe user record. Use the Web/API for later account management; see <a href="../managed-users/">Managed Users</a>.</p>
 <h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>chatlogin<span class="w"> </span>--version
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>chatlogin<span class="w"> </span>--tree
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>chatlogin<span class="w"> </span>--tree-brief
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>chatlogin<span class="w"> </span>--version
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>chatlogin<span class="w"> </span>--tree
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>chatlogin<span class="w"> </span>--tree-brief
 </code></pre></div>
 <p>The full tree above is an actual <code>chatlogin --tree</code> readback and the compact tree comes from <code>chatlogin --tree-brief</code>. Update tests and this page when adding commands. See <a href="../integration/">Integration and Security</a> for website integration.</p>
 

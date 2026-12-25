@@ -1055,7 +1055,7 @@
 </table>
 <p>Headless 不等于另起认证微服务。可以在同一个 FastAPI 进程挂载 JSON 路由，也可以只调用核心 Python API，保留既有 HTTP handler 与 JSON 字段。普通 Python 包即可携带 HTML/CSS/JS；安装位置不是定制入口，宿主模板目录优先于包内模板。</p>
 <h2 id="020">托管用户预设（0.2.0）<a class="headerlink" href="#020" title="Permanent link">&para;</a></h2>
-<p>新消费者可声明 <code>ChatLogin&gt;=0.2.0,&lt;0.4.0</code>，使用 <code>ManagedUsers.for_instance(...)</code> 或由 <code>create_managed_auth(instance=..., origin=...)</code> 创建的服务。先用 <code>chatlogin users bootstrap USERNAME --instance NAME --password-env KEY</code> 创建空实例的第一个 owner；KEY 是环境变量名。默认 <code>/auth</code> 挂载登录、<code>/users</code>、<code>/profile</code> 与受保护用户 API，保留 Host/Origin、session、CSRF 和角色检查。</p>
+<p>新消费者可声明 <code>ChatLogin&gt;=0.2.0,&lt;0.5.0</code>，使用 <code>ManagedUsers.for_instance(...)</code> 或由 <code>create_managed_auth(instance=..., origin=...)</code> 创建的服务。先用 <code>chatlogin users bootstrap USERNAME --instance NAME --password-env KEY</code> 创建空实例的第一个 owner；KEY 是环境变量名。默认 <code>/auth</code> 挂载登录、<code>/users</code>、<code>/profile</code> 与受保护用户 API，保留 Host/Origin、session、CSRF 和角色检查。</p>
 <p>这是应用账户目录预设，不自动迁移旧账户库，也不把 owner/admin 变成业务资源绕过。固定账号、回调与 ChatVoice adapter 继续由宿主管理账户，既有 ChatVoice <code>&lt;0.2</code> 消费方不因本预设改变。角色矩阵、owner 交接、模板/renderer/headless 和独立演示见<a href="../managed-users/">托管用户</a>。</p>
 <h2 id="backends">选择认证后端<a class="headerlink" href="#backends" title="Permanent link">&para;</a></h2>
 <table>
